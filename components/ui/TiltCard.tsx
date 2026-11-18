@@ -24,6 +24,7 @@ export default function TiltCard({
   const cardRef = useRef<HTMLDivElement>(null);
   const [transform, setTransform] = useState("");
   const [glarePosition, setGlarePosition] = useState({ x: 50, y: 50, opacity: 0 });
+  const [elevation, setElevation] = useState(0); // 0 to 1
   const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
@@ -47,20 +48,22 @@ export default function TiltCard({
     const rotateY = ((x - centerX) / centerX) * maxTilt;
 
     setTransform(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`
+      `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`
     );
+    setElevation(1);
 
     if (glareEffect) {
       const glareX = (x / rect.width) * 100;
       const glareY = (y / rect.height) * 100;
-      setGlarePosition({ x: glareX, y: glareY, opacity: 0.18 });
+      setGlarePosition({ x: glareX, y: glareY, opacity: 0.16 });
     }
   };
 
   const handleMouseLeave = () => {
     if (isTouch) return;
-    setTransform("perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)");
+    setTransform("perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)");
     setGlarePosition((prev) => ({ ...prev, opacity: 0 }));
+    setElevation(0);
   };
 
   const floatClass =
@@ -72,6 +75,11 @@ export default function TiltCard({
       ? "animate-float-delayed"
       : "";
 
+  // Dynamic shadow: shrinks and tightens as elevation increases (antigravity lift effect)
+  const shadowStyle = elevation > 0
+    ? "0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 25px rgba(124, 242, 212, 0.12)"
+    : "0 10px 30px -10px rgba(0, 0, 0, 0.5)";
+
   return (
     <div
       ref={cardRef}
@@ -79,11 +87,12 @@ export default function TiltCard({
       onMouseLeave={handleMouseLeave}
       style={{
         transform: transform || undefined,
-        transition: transform ? "transform 0.15s ease-out" : "transform 0.5s ease-out",
+        boxShadow: shadowStyle,
+        transition: transform ? "transform 0.12s ease-out, box-shadow 0.3s ease" : "transform 0.5s ease-out, box-shadow 0.4s ease",
         transformStyle: "preserve-3d",
       }}
       className={cn(
-        "relative rounded-2xl glass-card overflow-hidden",
+        "relative rounded-3xl overflow-hidden will-change-transform",
         floatClass,
         className
       )}
@@ -92,7 +101,7 @@ export default function TiltCard({
       {/* Glare effect */}
       {glareEffect && !isTouch && (
         <div
-          className="absolute inset-0 pointer-events-none z-10 transition-opacity duration-300 rounded-2xl"
+          className="absolute inset-0 pointer-events-none z-20 transition-opacity duration-300 rounded-3xl"
           style={{
             background: `radial-gradient(circle at ${glarePosition.x}% ${glarePosition.y}%, rgba(124, 242, 212, ${glarePosition.opacity}), transparent 60%)`,
           }}

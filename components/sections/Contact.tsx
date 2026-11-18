@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useState } from "react";
 import confetti from "canvas-confetti";
 import {
   Mail,
@@ -17,7 +16,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { RESUME_DATA } from "@/data/resume";
-import TiltCard from "@/components/ui/TiltCard";
+import { ScrollReveal, HeadingReveal } from "@/components/ui/ScrollReveal";
 
 function GithubIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -36,9 +35,6 @@ function LinkedinIcon({ className = "w-4 h-4" }: { className?: string }) {
 }
 
 export default function Contact() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
-
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -77,13 +73,11 @@ export default function Contact() {
         throw new Error(data.error || "Failed to send message.");
       }
 
-      // Success
       setStatusMessage({
         type: "success",
         text: "Your message has been sent successfully! I will reply within 24 hours.",
       });
 
-      // Confetti burst
       confetti({
         particleCount: 80,
         spread: 70,
@@ -91,7 +85,6 @@ export default function Contact() {
         colors: ["#7CF2D4", "#A98BFF", "#FF8A5B"],
       });
 
-      // Reset form
       setFormData({ name: "", email: "", subject: "", message: "" });
     } catch (err: unknown) {
       const errorMessage =
@@ -108,178 +101,38 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      ref={containerRef}
       className="relative w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10"
     >
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14182C] border border-[#7CF2D4]/30 text-xs font-semibold text-[#7CF2D4] mb-4"
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>START A CONVERSATION</span>
-        </motion.div>
+      <div className="mb-16 text-left">
+        <ScrollReveal>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14182C] border border-[#7CF2D4]/30 text-xs font-semibold text-[#7CF2D4] mb-3 font-mono">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>START A CONVERSATION</span>
+          </div>
+        </ScrollReveal>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight font-heading mb-4 text-[#F4F6FF]"
-        >
-          Let&apos;s build something that{" "}
-          <span className="text-gradient">defies gravity.</span>
-        </motion.h2>
+        <HeadingReveal as="h2" className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#F4F6FF]">
+          Let&apos;s build something that defies gravity.
+        </HeadingReveal>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-base sm:text-lg text-[#C9CEE0] font-sans"
-        >
-          Have a project in mind, an engineering role to fill, or want to discuss scalable architecture? Drop a note below.
-        </motion.p>
+        <ScrollReveal delay={0.15}>
+          <p className="max-reading-width text-base sm:text-lg text-[#C9CEE0] mt-3 font-sans leading-[1.75]">
+            Have an engineering role to fill, a complex product to architect, or an AI project to ship? Drop a transmission below.
+          </p>
+        </ScrollReveal>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        {/* Left Column: Direct Contacts & Social Links (5 cols) */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={isInView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="lg:col-span-5 space-y-6"
-        >
-          <TiltCard
-            floatingAnimation="slight"
-            className="p-6 sm:p-8 border border-white/10 bg-[#14182C]/85 space-y-6"
-          >
-            <div>
-              <h3 className="text-xl font-bold font-heading text-[#F4F6FF] mb-2">
-                Direct Contact Coordinates
-              </h3>
-              <p className="text-xs sm:text-sm text-[#C9CEE0] font-sans leading-relaxed">
-                Feel free to email, call, or connect across professional networks.
-              </p>
-            </div>
-
-            {/* Email Card with One-Click Copy */}
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between group">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#7CF2D4]/10 border border-[#7CF2D4]/30 flex items-center justify-center text-[#7CF2D4]">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-[11px] font-mono text-[#C9CEE0]/70 uppercase">
-                    Email Address
-                  </div>
-                  <a
-                    href={`mailto:${RESUME_DATA.personal.email}`}
-                    className="text-sm font-semibold text-[#F4F6FF] hover:text-[#7CF2D4] transition-colors"
-                  >
-                    {RESUME_DATA.personal.email}
-                  </a>
-                </div>
-              </div>
-              <button
-                onClick={handleCopyEmail}
-                aria-label="Copy email address"
-                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#C9CEE0] hover:text-[#7CF2D4] transition-colors"
-              >
-                {copiedEmail ? <Check className="w-4 h-4 text-[#7CF2D4]" /> : <Copy className="w-4 h-4" />}
-              </button>
-            </div>
-
-            {/* Phone */}
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#A98BFF]/10 border border-[#A98BFF]/30 flex items-center justify-center text-[#A98BFF]">
-                <Phone className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-[11px] font-mono text-[#C9CEE0]/70 uppercase">
-                  Mobile / WhatsApp
-                </div>
-                <a
-                  href={`tel:${RESUME_DATA.personal.phone.replace(/\s+/g, "")}`}
-                  className="text-sm font-semibold text-[#F4F6FF] hover:text-[#A98BFF] transition-colors"
-                >
-                  {RESUME_DATA.personal.phone}
-                </a>
-              </div>
-            </div>
-
-            {/* Location */}
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-[#FF8A5B]/10 border border-[#FF8A5B]/30 flex items-center justify-center text-[#FF8A5B]">
-                <MapPin className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-[11px] font-mono text-[#C9CEE0]/70 uppercase">
-                  Location
-                </div>
-                <div className="text-sm font-semibold text-[#F4F6FF]">
-                  {RESUME_DATA.personal.address}
-                </div>
-              </div>
-            </div>
-
-            {/* Social Network Profiles */}
-            <div className="pt-4 border-t border-white/10">
-              <div className="text-xs font-mono text-[#C9CEE0]/70 uppercase mb-3">
-                Professional Networks
-              </div>
-              <div className="flex items-center gap-3">
-                <a
-                  href={RESUME_DATA.personal.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-[#F4F6FF] hover:border-[#7CF2D4]/50 hover:text-[#7CF2D4] hover:bg-[#7CF2D4]/5 transition-all"
-                >
-                  <LinkedinIcon className="w-4 h-4 text-[#7CF2D4]" />
-                  <span>LinkedIn</span>
-                </a>
-
-                <a
-                  href={RESUME_DATA.personal.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-[#F4F6FF] hover:border-[#A98BFF]/50 hover:text-[#A98BFF] hover:bg-[#A98BFF]/5 transition-all"
-                >
-                  <GithubIcon className="w-4 h-4 text-[#A98BFF]" />
-                  <span>GitHub</span>
-                </a>
-
-                <a
-                  href={RESUME_DATA.personal.social.portfolio}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-[#F4F6FF] hover:border-white/40 hover:bg-white/10 transition-all"
-                >
-                  <Globe className="w-4 h-4 text-[#FF8A5B]" />
-                  <span>Portfolio</span>
-                </a>
-              </div>
-            </div>
-          </TiltCard>
-        </motion.div>
-
-        {/* Right Column: Working Contact Form (7 cols) */}
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          animate={isInView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="lg:col-span-7"
-        >
-          <TiltCard
-            floatingAnimation="slight"
-            className="p-6 sm:p-8 md:p-10 border border-white/10 hover:border-[#7CF2D4]/40 bg-[#14182C]/85"
-          >
+      {/* 2-COLUMN LAYOUT: LEFT = READING ZONE + FORM, RIGHT = 3D ROCKET ZONE */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* LEFT COLUMN: CONTACT FORM & COORDINATES (7 cols) */}
+        <div className="lg:col-span-7 space-y-6">
+          <ScrollReveal className="reading-panel">
             <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#F4F6FF] mb-2">
-              Send a Transmission
+              Dispatch a Transmission
             </h3>
-            <p className="text-xs sm:text-sm text-[#C9CEE0] font-sans mb-6">
-              I respond promptly to discuss engineering roles, contract consulting, and tech architecture.
+            <p className="text-sm text-[#C9CEE0] font-sans mb-6">
+              I respond promptly to discuss engineering opportunities, consulting, and system design.
             </p>
 
             {statusMessage.type && (
@@ -299,8 +152,8 @@ export default function Contact() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="name"
@@ -315,7 +168,7 @@ export default function Contact() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Alex Morgan"
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-[#F4F6FF] placeholder-[#C9CEE0]/40 text-sm focus:border-[#7CF2D4] focus:bg-[#07080F] focus:outline-none transition-all"
+                    className="w-full px-4 py-3 min-h-[44px] rounded-xl bg-white/5 border border-white/15 text-[#F4F6FF] placeholder-[#C9CEE0]/40 text-sm focus:border-[#7CF2D4] focus:bg-[#07080F] focus:outline-none transition-all"
                   />
                 </div>
 
@@ -333,7 +186,7 @@ export default function Contact() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="alex@company.com"
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-[#F4F6FF] placeholder-[#C9CEE0]/40 text-sm focus:border-[#7CF2D4] focus:bg-[#07080F] focus:outline-none transition-all"
+                    className="w-full px-4 py-3 min-h-[44px] rounded-xl bg-white/5 border border-white/15 text-[#F4F6FF] placeholder-[#C9CEE0]/40 text-sm focus:border-[#7CF2D4] focus:bg-[#07080F] focus:outline-none transition-all"
                   />
                 </div>
               </div>
@@ -350,8 +203,8 @@ export default function Contact() {
                   id="subject"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  placeholder="Software Engineer Opportunity / Project Inquiry"
-                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-[#F4F6FF] placeholder-[#C9CEE0]/40 text-sm focus:border-[#7CF2D4] focus:bg-[#07080F] focus:outline-none transition-all"
+                  placeholder="Software Engineer Role / Project Inquiry"
+                  className="w-full px-4 py-3 min-h-[44px] rounded-xl bg-white/5 border border-white/15 text-[#F4F6FF] placeholder-[#C9CEE0]/40 text-sm focus:border-[#7CF2D4] focus:bg-[#07080F] focus:outline-none transition-all"
                 />
               </div>
 
@@ -365,10 +218,10 @@ export default function Contact() {
                 <textarea
                   id="message"
                   required
-                  rows={5}
+                  rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Tell me about your product, requirements, or engineering timeline..."
+                  placeholder="Tell me about your product, requirements, or timeline..."
                   className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-[#F4F6FF] placeholder-[#C9CEE0]/40 text-sm focus:border-[#7CF2D4] focus:bg-[#07080F] focus:outline-none transition-all resize-y"
                 />
               </div>
@@ -376,7 +229,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2.5 py-4 rounded-xl font-bold text-sm text-[#07080F] bg-gradient-to-r from-[#7CF2D4] to-[#A98BFF] shadow-[0_0_25px_rgba(124,242,212,0.35)] hover:shadow-[0_0_35px_rgba(169,139,255,0.5)] hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 min-h-[44px] rounded-xl font-bold text-sm text-[#07080F] bg-gradient-to-r from-[#7CF2D4] to-[#A98BFF] shadow-[0_0_20px_rgba(124,242,212,0.35)] hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-60 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
@@ -391,8 +244,120 @@ export default function Contact() {
                 )}
               </button>
             </form>
-          </TiltCard>
-        </motion.div>
+          </ScrollReveal>
+        </div>
+
+        {/* RIGHT COLUMN: DIRECT COORDINATES & 3D LAUNCH ZONE (5 cols) */}
+        <div className="lg:col-span-5 space-y-6">
+          <ScrollReveal delay={0.2} className="reading-panel space-y-5">
+            <div>
+              <h3 className="text-xl font-bold font-heading text-[#F4F6FF] mb-1">
+                Direct Coordinates
+              </h3>
+              <p className="text-xs sm:text-sm text-[#C9CEE0] font-sans">
+                Available across phone, email, and professional networks.
+              </p>
+            </div>
+
+            {/* Email Card with One-Click Copy */}
+            <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-[#7CF2D4]/10 border border-[#7CF2D4]/30 flex items-center justify-center text-[#7CF2D4]">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-[10px] font-mono text-[#C9CEE0]/70 uppercase">
+                    Email
+                  </div>
+                  <a
+                    href={`mailto:${RESUME_DATA.personal.email}`}
+                    className="text-xs sm:text-sm font-semibold text-[#F4F6FF] hover:text-[#7CF2D4] transition-colors"
+                  >
+                    {RESUME_DATA.personal.email}
+                  </a>
+                </div>
+              </div>
+              <button
+                onClick={handleCopyEmail}
+                aria-label="Copy email address"
+                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#C9CEE0] hover:text-[#7CF2D4] transition-colors"
+              >
+                {copiedEmail ? <Check className="w-4 h-4 text-[#7CF2D4]" /> : <Copy className="w-4 h-4" />}
+              </button>
+            </div>
+
+            {/* Phone */}
+            <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-[#A98BFF]/10 border border-[#A98BFF]/30 flex items-center justify-center text-[#A98BFF]">
+                <Phone className="w-4 h-4" />
+              </div>
+              <div>
+                <div className="text-[10px] font-mono text-[#C9CEE0]/70 uppercase">
+                  Mobile / WhatsApp
+                </div>
+                <a
+                  href={`tel:${RESUME_DATA.personal.phone.replace(/\s+/g, "")}`}
+                  className="text-xs sm:text-sm font-semibold text-[#F4F6FF] hover:text-[#A98BFF] transition-colors"
+                >
+                  {RESUME_DATA.personal.phone}
+                </a>
+              </div>
+            </div>
+
+            {/* Location */}
+            <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-[#FF8A5B]/10 border border-[#FF8A5B]/30 flex items-center justify-center text-[#FF8A5B]">
+                <MapPin className="w-4 h-4" />
+              </div>
+              <div>
+                <div className="text-[10px] font-mono text-[#C9CEE0]/70 uppercase">
+                  Location
+                </div>
+                <div className="text-xs sm:text-sm font-semibold text-[#F4F6FF]">
+                  {RESUME_DATA.personal.address}
+                </div>
+              </div>
+            </div>
+
+            {/* Social Network Profiles */}
+            <div className="pt-3 border-t border-white/10">
+              <div className="text-xs font-mono text-[#C9CEE0]/70 uppercase mb-3">
+                Professional Networks
+              </div>
+              <div className="flex items-center gap-2.5">
+                <a
+                  href={RESUME_DATA.personal.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-[#F4F6FF] hover:border-[#7CF2D4]/50 hover:text-[#7CF2D4] transition-all"
+                >
+                  <LinkedinIcon className="w-4 h-4 text-[#7CF2D4]" />
+                  <span>LinkedIn</span>
+                </a>
+
+                <a
+                  href={RESUME_DATA.personal.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-[#F4F6FF] hover:border-[#A98BFF]/50 hover:text-[#A98BFF] transition-all"
+                >
+                  <GithubIcon className="w-4 h-4 text-[#A98BFF]" />
+                  <span>GitHub</span>
+                </a>
+
+                <a
+                  href={RESUME_DATA.personal.social.portfolio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-[#F4F6FF] hover:border-white/40 transition-all"
+                >
+                  <Globe className="w-4 h-4 text-[#FF8A5B]" />
+                  <span>Portfolio</span>
+                </a>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
       </div>
     </section>
   );

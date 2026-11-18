@@ -146,7 +146,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               key={metric.label}
               className="p-4 rounded-xl bg-[#14182C] border border-white/10 text-center"
             >
-              <div className="text-xl sm:text-2xl font-black font-heading text-gradient mb-0.5">
+              <div className="text-xl sm:text-2xl font-black font-heading text-[#7CF2D4] mb-0.5">
                 {metric.value}
               </div>
               <div className="text-xs text-[#C9CEE0] font-medium font-sans">

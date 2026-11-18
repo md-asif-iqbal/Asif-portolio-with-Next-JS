@@ -1,9 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Sparkles, MapPin, Download, Eye } from "lucide-react";
+import { Sparkles, MapPin, Download, Eye, Zap, Cpu, ShieldCheck, Clock, ArrowDown } from "lucide-react";
 import { RESUME_DATA } from "@/data/resume";
+import MagneticButton from "@/components/ui/MagneticButton";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+
+const ICON_MAP: Record<string, React.ElementType> = {
+  Clock,
+  Zap,
+  Cpu,
+  ShieldCheck,
+};
 
 export default function Hero() {
   const [displayText, setDisplayText] = useState("");
@@ -18,7 +26,7 @@ export default function Hero() {
       if (index >= fullName.length) {
         clearInterval(interval);
       }
-    }, 70);
+    }, 65);
 
     return () => clearInterval(interval);
   }, [fullName]);
@@ -38,149 +46,126 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-screen flex flex-col items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden text-center"
+      className="relative w-full min-h-[95vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10"
     >
-      <div className="max-w-5xl mx-auto flex flex-col items-center z-10">
-        {/* Status Pill / Location */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#14182C]/80 border border-white/10 backdrop-blur-md mb-6 shadow-[0_0_20px_rgba(124,242,212,0.15)] animate-float-slight"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7CF2D4] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7CF2D4]" />
-          </span>
-          <span className="text-xs font-medium text-[#C9CEE0] flex items-center gap-1.5">
-            <MapPin className="w-3 h-3 text-[#7CF2D4]" />
-            {RESUME_DATA.personal.location}
-          </span>
-          <span className="text-white/20">|</span>
-          <span className="text-xs text-[#7CF2D4] font-medium">Available for Hire</span>
-        </motion.div>
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* LEFT COLUMN: THE READING ZONE (7 cols) */}
+        <div className="lg:col-span-7 flex flex-col items-start text-left z-20">
+          <ScrollReveal delay={0.1}>
+            {/* Status Pill / Location */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14182C] border border-white/15 backdrop-blur-md mb-6 shadow-md">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7CF2D4] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7CF2D4]" />
+              </span>
+              <span className="text-xs font-medium text-[#C9CEE0] flex items-center gap-1.5 font-mono">
+                <MapPin className="w-3.5 h-3.5 text-[#7CF2D4]" />
+                {RESUME_DATA.personal.location}
+              </span>
+              <span className="text-white/20">|</span>
+              <span className="text-xs text-[#7CF2D4] font-medium font-mono">
+                Available for Hire
+              </span>
+            </div>
+          </ScrollReveal>
 
-        {/* Name with Animated Typewriter */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-4"
-        >
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-[#F4F6FF] font-heading drop-shadow-lg">
-            {displayText}
-            <span className="inline-block w-1.5 h-9 sm:h-14 md:h-16 ml-1.5 bg-[#7CF2D4] animate-pulse align-middle" />
-          </h1>
-        </motion.div>
-
-        {/* Role & Subtitle */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mb-6"
-        >
-          <div className="inline-block text-xl sm:text-2xl md:text-3xl font-bold tracking-wide font-heading">
-            <span className="text-gradient">SOFTWARE ENGINEER</span>
-            <span className="text-white/40 mx-2 sm:mx-3">—</span>
-            <span className="text-[#C9CEE0] font-normal text-lg sm:text-2xl">MERN, Next.js &amp; AI</span>
+          {/* Name Header - SOLID COLOR, NO GRADIENT TEXT */}
+          <div className="mb-3 w-full">
+            <h1
+              className="font-bold tracking-tight text-[#F4F6FF] font-heading leading-tight"
+              style={{ fontSize: "clamp(2.5rem, 6.2vw, 5.5rem)" }}
+            >
+              {displayText}
+              <span className="inline-block w-1.5 h-8 sm:h-12 md:h-14 ml-2 bg-[#7CF2D4] animate-pulse align-middle" />
+            </h1>
           </div>
-        </motion.div>
 
-        {/* Tagline */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="max-w-2xl text-base sm:text-lg md:text-xl text-[#C9CEE0] leading-relaxed mb-10 font-sans"
-        >
-          &ldquo;{RESUME_DATA.personal.tagline}&rdquo;
-        </motion.p>
+          {/* Subtitle - SOLID COLOR */}
+          <ScrollReveal delay={0.25}>
+            <div className="flex flex-wrap items-center gap-2 text-lg sm:text-xl md:text-2xl font-bold font-heading text-[#F4F6FF] mb-4">
+              <span>SOFTWARE ENGINEER</span>
+              <span className="text-[#A98BFF] font-mono">—</span>
+              <span className="text-[#C9CEE0] font-normal text-base sm:text-lg">
+                MERN, Next.js 15 &amp; Gemini AI
+              </span>
+            </div>
+          </ScrollReveal>
 
-        {/* Action CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 mb-14"
-        >
-          {/* Primary CTA: See my work */}
-          <button
-            onClick={() => handleScrollTo("projects")}
-            className="group relative inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-bold text-sm text-[#07080F] bg-gradient-to-r from-[#7CF2D4] to-[#A98BFF] shadow-[0_0_25px_rgba(124,242,212,0.35)] hover:shadow-[0_0_35px_rgba(169,139,255,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
-          >
-            <Eye className="w-4 h-4 text-[#07080F]" />
-            <span>See my work</span>
-          </button>
+          {/* Tagline - SOLID COLOR, MAX 62CH */}
+          <ScrollReveal delay={0.35}>
+            <p className="max-reading-width text-base sm:text-lg text-[#C9CEE0] leading-[1.75] mb-8 font-sans">
+              {RESUME_DATA.personal.tagline}
+            </p>
+          </ScrollReveal>
 
-          {/* Secondary CTA: Get in touch */}
-          <button
-            onClick={() => handleScrollTo("contact")}
-            className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm text-[#F4F6FF] bg-[#14182C]/80 border border-white/15 hover:border-[#7CF2D4]/50 hover:bg-[#14182C] shadow-lg hover:shadow-[0_0_20px_rgba(124,242,212,0.15)] hover:scale-105 active:scale-95 transition-all duration-300 backdrop-blur-md cursor-pointer"
-          >
-            <Sparkles className="w-4 h-4 text-[#7CF2D4] group-hover:rotate-12 transition-transform" />
-            <span>Get in touch</span>
-          </button>
+          {/* Action CTAs - Magnetic Buttons */}
+          <ScrollReveal delay={0.45} className="flex flex-wrap items-center gap-4 mb-10">
+            <MagneticButton
+              variant="primary"
+              onClick={() => handleScrollTo("projects")}
+              ariaLabel="See my work"
+            >
+              <Eye className="w-4 h-4 text-[#07080F]" />
+              <span>See my work</span>
+            </MagneticButton>
 
-          {/* Download CV */}
-          <a
-            href={RESUME_DATA.personal.social.resumePdf}
-            download="Md_Asif_Iqbal_CV.pdf"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-medium text-[#C9CEE0] hover:text-[#7CF2D4] border border-white/10 hover:border-[#7CF2D4]/30 hover:bg-white/5 transition-all duration-200"
-          >
-            <Download className="w-4 h-4" />
-            <span>Download CV</span>
-          </a>
-        </motion.div>
+            <MagneticButton
+              variant="rotating-border"
+              onClick={() => handleScrollTo("contact")}
+              ariaLabel="Get in touch"
+            >
+              <Sparkles className="w-4 h-4 text-[#7CF2D4]" />
+              <span>Get in touch</span>
+            </MagneticButton>
 
-        {/* Floating Quick Chips */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="flex flex-wrap justify-center gap-2.5 max-w-xl"
-        >
-          <span className="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#C9CEE0] backdrop-blur-sm">
-            🚀 4+ Years Experience
-          </span>
-          <span className="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#C9CEE0] backdrop-blur-sm">
-            ⚡ Next.js 15 &amp; React 19
-          </span>
-          <span className="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#C9CEE0] backdrop-blur-sm">
-            🤖 Google Gemini AI SaaS
-          </span>
-          <span className="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#C9CEE0] backdrop-blur-sm">
-            🛡️ RBAC &amp; POS/ERP
-          </span>
-        </motion.div>
+            <MagneticButton
+              variant="ghost"
+              href={RESUME_DATA.personal.social.resumePdf}
+              download="Md_Asif_Iqbal_CV.pdf"
+              ariaLabel="Download CV"
+            >
+              <Download className="w-4 h-4 text-[#C9CEE0]" />
+              <span>Download CV</span>
+            </MagneticButton>
+          </ScrollReveal>
+
+          {/* Quick Credential Badges - ALL EMOJI REPLACED WITH LUCIDE ICONS */}
+          <ScrollReveal delay={0.55} className="flex flex-wrap gap-2.5">
+            {RESUME_DATA.quickBadges.map((b) => {
+              const Icon = ICON_MAP[b.icon] || Sparkles;
+              return (
+                <span
+                  key={b.label}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0E1226]/90 border border-white/10 text-xs font-mono text-[#F4F6FF] min-h-[44px]"
+                >
+                  <Icon className="w-3.5 h-3.5 text-[#7CF2D4]" />
+                  <span>{b.label}</span>
+                </span>
+              );
+            })}
+          </ScrollReveal>
+        </div>
+
+        {/* RIGHT COLUMN: THE 3D ZONE (5 cols) */}
+        {/* On desktop, the 3D scene renders the refined glass icosahedron here */}
+        <div className="lg:col-span-5 h-[340px] sm:h-[450px] lg:h-[550px] relative pointer-events-none flex items-center justify-center">
+          <div className="text-right text-[11px] font-mono text-[#C9CEE0]/40 absolute top-4 right-4 hidden lg:block">
+            {"// 3D ORBITAL ZONE //"}
+          </div>
+        </div>
       </div>
 
-      {/* Floating Weightless Scroll Down Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-auto cursor-pointer"
+      {/* Floating Scroll Indicator */}
+      <button
         onClick={() => handleScrollTo("about")}
+        aria-label="Scroll to About section"
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 cursor-pointer text-[#C9CEE0]/60 hover:text-[#7CF2D4] transition-colors focus:outline-none"
       >
-        <span className="text-[10px] uppercase tracking-[0.25em] text-[#C9CEE0]/60 font-semibold">
-          SCROLL TO EXPLORE
+        <span className="text-[10px] uppercase tracking-[0.25em] font-mono font-semibold">
+          SCROLL
         </span>
-        <div className="w-6 h-10 rounded-full border-2 border-white/20 flex justify-center pt-2 p-1">
-          <motion.div
-            animate={{
-              y: [0, 12, 0],
-              opacity: [0.3, 1, 0.3],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="w-1.5 h-1.5 rounded-full bg-[#7CF2D4]"
-          />
-        </div>
-      </motion.div>
+        <ArrowDown className="w-4 h-4 animate-bounce text-[#7CF2D4]" />
+      </button>
     </section>
   );
 }

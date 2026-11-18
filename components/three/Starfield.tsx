@@ -5,82 +5,158 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 interface StarfieldProps {
-  count?: number;
   isReducedMotion?: boolean;
 }
 
-export default function Starfield({ count = 1800, isReducedMotion = false }: StarfieldProps) {
-  const pointsRef = useRef<THREE.Points>(null);
+export default function Starfield({ isReducedMotion = false }: StarfieldProps) {
+  const layer1Ref = useRef<THREE.Points>(null);
+  const layer2Ref = useRef<THREE.Points>(null);
+  const layer3Ref = useRef<THREE.Points>(null);
+  const gridRef = useRef<THREE.GridHelper>(null);
 
-  // Generate particle positions, colors, and speeds
-  const { positions, colors, speeds } = useMemo(() => {
+  // Generate 3 parallax layers with tiny, dim stars so they never look like text noise
+  const generateStars = (count: number, zMin: number, zMax: number) => {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
-    const spd = new Float32Array(count);
 
-    const color1 = new THREE.Color("#7CF2D4"); // mint
-    const color2 = new THREE.Color("#A98BFF"); // violet
-    const color3 = new THREE.Color("#F4F6FF"); // white
+    const mint = new THREE.Color("#7CF2D4");
+    const violet = new THREE.Color("#A98BFF");
+    const white = new THREE.Color("#F4F6FF");
 
     for (let i = 0; i < count; i++) {
-      // Spread in a large 3D volume
-      pos[i * 3] = (Math.random() - 0.5) * 50;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 60;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 40 - 5;
+      pos[i * 3] = (Math.random() - 0.5) * 60;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 80;
+      pos[i * 3 + 2] = zMin + Math.random() * (zMax - zMin);
 
-      // Color selection
       const r = Math.random();
-      const c = r < 0.4 ? color1 : r < 0.75 ? color2 : color3;
+      const c = r < 0.4 ? mint : r < 0.75 ? violet : white;
       col[i * 3] = c.r;
       col[i * 3 + 1] = c.g;
       col[i * 3 + 2] = c.b;
-
-      // Upward drift speeds
-      spd[i] = 0.02 + Math.random() * 0.04;
     }
+    return { positions: pos, colors: col };
+  };
 
-    return { positions: pos, colors: col, speeds: spd };
-  }, [count]);
+  const l1 = useMemo(() => generateStars(600, -5, 5), []);
+  const l2 = useMemo(() => generateStars(800, -15, -5), []);
+  const l3 = useMemo(() => generateStars(1000, -30, -15), []);
 
   useFrame((_, delta) => {
-    if (isReducedMotion || !pointsRef.current) return;
+    if (isReducedMotion) return;
 
-    const positionsAttr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute;
-    const array = positionsAttr.array as Float32Array;
-
-    for (let i = 0; i < count; i++) {
-      // Drift slowly upward
-      array[i * 3 + 1] += speeds[i] * delta * 25;
-
-      // Wrap around when exiting top bounds
-      if (array[i * 3 + 1] > 30) {
-        array[i * 3 + 1] = -30;
+    // Upward parallax drift at different speeds
+    if (layer1Ref.current) {
+      const pos = layer1Ref.current.geometry.attributes.position as THREE.BufferAttribute;
+      const arr = pos.array as Float32Array;
+      for (let i = 0; i < 600; i++) {
+        arr[i * 3 + 1] += delta * 0.8;
+        if (arr[i * 3 + 1] > 40) arr[i * 3 + 1] = -40;
       }
+      pos.needsUpdate = true;
     }
 
-    positionsAttr.needsUpdate = true;
+    if (layer2Ref.current) {
+      const pos = layer2Ref.current.geometry.attributes.position as THREE.BufferAttribute;
+      const arr = pos.array as Float32Array;
+      for (let i = 0; i < 800; i++) {
+        arr[i * 3 + 1] += delta * 0.5;
+        if (arr[i * 3 + 1] > 40) arr[i * 3 + 1] = -40;
+      }
+      pos.needsUpdate = true;
+    }
+
+    if (layer3Ref.current) {
+      const pos = layer3Ref.current.geometry.attributes.position as THREE.BufferAttribute;
+      const arr = pos.array as Float32Array;
+      for (let i = 0; i < 1000; i++) {
+        arr[i * 3 + 1] += delta * 0.25;
+        if (arr[i * 3 + 1] > 40) arr[i * 3 + 1] = -40;
+      }
+      pos.needsUpdate = true;
+    }
   });
 
   return (
-    <points ref={pointsRef}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
+    <group>
+      {/* Layer 1 (Nearest, tiny, low opacity) */}
+      <points ref={layer1Ref}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[l1.positions, 3]} />
+          <bufferAttribute attach="attributes-color" args={[l1.colors, 3]} />
+        </bufferGeometry>
+        <pointsMaterial
+          size={0.06}
+          vertexColors
+          transparent
+          opacity={0.35}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
         />
-        <bufferAttribute
-          attach="attributes-color"
-          args={[colors, 3]}
+      </points>
+
+      {/* Layer 2 (Mid-distance) */}
+      <points ref={layer2Ref}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[l2.positions, 3]} />
+          <bufferAttribute attach="attributes-color" args={[l2.colors, 3]} />
+        </bufferGeometry>
+        <pointsMaterial
+          size={0.05}
+          vertexColors
+          transparent
+          opacity={0.3}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
         />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.12}
-        vertexColors
-        transparent
-        opacity={0.8}
-        blending={THREE.AdditiveBlending}
-        depthWrite={false}
+      </points>
+
+      {/* Layer 3 (Deep background) */}
+      <points ref={layer3Ref}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[l3.positions, 3]} />
+          <bufferAttribute attach="attributes-color" args={[l3.colors, 3]} />
+        </bufferGeometry>
+        <pointsMaterial
+          size={0.04}
+          vertexColors
+          transparent
+          opacity={0.25}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </points>
+
+      {/* Perspective Grid Floor fading into distance */}
+      <gridHelper
+        ref={gridRef}
+        args={[80, 40, "#A98BFF", "#14182C"]}
+        position={[0, -22, -10]}
+        rotation={[0, 0, 0]}
       />
-    </points>
+
+      {/* Faint ambient light rays */}
+      <mesh position={[-12, 10, -15]} rotation={[0.4, -0.3, -0.6]}>
+        <planeGeometry args={[18, 45]} />
+        <meshBasicMaterial
+          color="#7CF2D4"
+          transparent
+          opacity={0.02}
+          side={THREE.DoubleSide}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </mesh>
+      <mesh position={[14, 12, -18]} rotation={[-0.3, 0.4, 0.5]}>
+        <planeGeometry args={[16, 45]} />
+        <meshBasicMaterial
+          color="#A98BFF"
+          transparent
+          opacity={0.018}
+          side={THREE.DoubleSide}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </mesh>
+    </group>
   );
 }

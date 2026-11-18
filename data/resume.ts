@@ -75,7 +75,7 @@ export const RESUME_DATA = {
   stats: [
     { label: "Years Experience", value: 4, suffix: "+", description: "Production web applications" },
     { label: "Tech Companies", value: 3, suffix: "", description: "Agile engineering teams" },
-    { label: "MongoDB Performance", value: 30, suffix: "%", description: "Gain via indexing & cache" },
+    { label: "MongoDB Query Speedup", value: 30, suffix: "%", description: "Query optimization & cache" },
     { label: "Faster Page Loads", value: 35, suffix: "%", description: "SSR & bundle optimization" },
     { label: "Test Coverage", value: 80, suffix: "%+", description: "Unit & integration testing" },
   ],
@@ -87,6 +87,25 @@ export const RESUME_DATA = {
     { name: "MongoDB", color: "#A98BFF" },
     { name: "Gemini AI", color: "#FF8A5B" },
     { name: "React", color: "#7CF2D4" },
+  ],
+
+  quickBadges: [
+    { label: "4+ Years Experience", icon: "Clock" },
+    { label: "Next.js 15 & React 19", icon: "Zap" },
+    { label: "Google Gemini AI SaaS", icon: "Cpu" },
+    { label: "RBAC & Enterprise ERP", icon: "ShieldCheck" },
+  ],
+
+  aboutTags: [
+    "Production MERN",
+    "Next.js App Router",
+    "TypeScript Strict",
+    "Nest.js",
+    "Google Gemini AI",
+    "MongoDB Optimization",
+    "Granular RBAC",
+    "CI/CD",
+    "Agile/Scrum",
   ],
 
   skillSphereTags: [

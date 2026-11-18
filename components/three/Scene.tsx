@@ -19,16 +19,15 @@ export default function Scene({
   pointer,
   scrollProgress,
 }: SceneProps) {
-  const starCount = isMobile ? 700 : 1800;
-  const debrisCount = isMobile ? 7 : 18;
+  const debrisCount = isMobile ? 6 : 14;
 
   return (
     <>
       {/* Lighting setup */}
-      <ambientLight intensity={0.65} color="#0E1226" />
-      <directionalLight position={[6, 12, 8]} intensity={1.2} color="#7CF2D4" />
-      <pointLight position={[-6, -6, 5]} intensity={0.8} color="#A98BFF" />
-      <pointLight position={[0, 4, 3]} intensity={0.5} color="#FF8A5B" />
+      <ambientLight intensity={0.55} color="#0E1226" />
+      <directionalLight position={[6, 10, 7]} intensity={1.1} color="#7CF2D4" />
+      <pointLight position={[-5, -4, 4]} intensity={0.7} color="#A98BFF" />
+      <pointLight position={[3, 3, 3]} intensity={0.5} color="#FF8A5B" />
 
       {/* Camera Glide & Parallax Controller */}
       <CameraController
@@ -37,18 +36,17 @@ export default function Scene({
         isReducedMotion={isReducedMotion}
       />
 
-      {/* Upward Drifting Additive Starfield */}
-      <Starfield count={starCount} isReducedMotion={isReducedMotion} />
+      {/* 3-Layer Parallax Starfield with Faint Rays & Perspective Grid Floor */}
+      <Starfield isReducedMotion={isReducedMotion} />
 
-      {/* Hero Glowing Core Orb with Orbiting Rings & Tech Chips */}
-      <group position={[0, 0.5, 0]}>
-        <HeroCoreOrb
-          isReducedMotion={isReducedMotion}
-          pointer={pointer}
-        />
-      </group>
+      {/* Hero 3D Zone: Refined Glass Icosahedron with Orbit Rings & Tech Chips */}
+      <HeroCoreOrb
+        isReducedMotion={isReducedMotion}
+        pointer={pointer}
+        isMobile={isMobile}
+      />
 
-      {/* Floating Weightless Antigravity Debris */}
+      {/* Floating Weightless Antigravity Debris with Pointer Repulsion */}
       <FloatingDebris
         count={debrisCount}
         isReducedMotion={isReducedMotion}

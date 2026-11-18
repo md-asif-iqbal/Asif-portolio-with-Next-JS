@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
 import {
   GraduationCap,
   Award,
@@ -14,11 +13,9 @@ import {
   X,
 } from "lucide-react";
 import { RESUME_DATA, Achievement } from "@/data/resume";
-import TiltCard from "@/components/ui/TiltCard";
+import { ScrollReveal, HeadingReveal } from "@/components/ui/ScrollReveal";
 
 export default function Education() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
   const [selectedBadge, setSelectedBadge] = useState<Achievement | null>(null);
 
   const educationList = RESUME_DATA.education;
@@ -28,7 +25,6 @@ export default function Education() {
   return (
     <section
       id="education"
-      ref={containerRef}
       className="relative w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10"
     >
       {/* Lightbox Modal for Certificate / Award */}
@@ -36,27 +32,28 @@ export default function Education() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in"
+          className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in"
           onClick={() => setSelectedBadge(null)}
         >
           <div
-            className="relative max-w-3xl w-full bg-[#0E1226] border border-white/20 rounded-2xl p-6 shadow-2xl"
+            className="relative max-w-3xl w-full bg-[#0E1226] border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSelectedBadge(null)}
-              className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white"
+              aria-label="Close certificate lightbox"
+              className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#F4F6FF] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
-            <h3 className="text-xl font-bold font-heading text-[#F4F6FF] mb-1">
+            <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#F4F6FF] mb-1">
               {selectedBadge.title}
             </h3>
-            <p className="text-xs text-[#7CF2D4] font-mono mb-4">
+            <p className="text-xs text-[#7CF2D4] font-mono mb-5">
               {selectedBadge.organization} &bull; {selectedBadge.year}
             </p>
             {selectedBadge.badgeImage && (
-              <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-white/10 bg-[#07080F]">
+              <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/10 bg-[#07080F]">
                 <Image
                   src={selectedBadge.badgeImage}
                   alt={selectedBadge.title}
@@ -65,7 +62,7 @@ export default function Education() {
                 />
               </div>
             )}
-            <p className="text-sm text-[#C9CEE0] mt-4 font-sans leading-relaxed">
+            <p className="text-sm sm:text-base text-[#C9CEE0] mt-5 font-sans leading-[1.75]">
               {selectedBadge.description}
             </p>
           </div>
@@ -73,38 +70,27 @@ export default function Education() {
       )}
 
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14182C] border border-[#A98BFF]/30 text-xs font-semibold text-[#A98BFF] mb-4"
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>CREDENTIALS &amp; RECOGNITION</span>
-        </motion.div>
+      <div className="mb-16 text-left">
+        <ScrollReveal>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14182C] border border-[#A98BFF]/30 text-xs font-semibold text-[#A98BFF] mb-3 font-mono">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>CREDENTIALS &amp; RECOGNITION</span>
+          </div>
+        </ScrollReveal>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-heading mb-4 text-[#F4F6FF]"
-        >
-          Education &amp; <span className="text-gradient">Achievements</span>
-        </motion.h2>
+        <HeadingReveal as="h2" className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F4F6FF]">
+          Education &amp; Achievements
+        </HeadingReveal>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-base sm:text-lg text-[#C9CEE0] font-sans"
-        >
-          Formal software engineering training, algorithmic certifications, and competition accolades.
-        </motion.p>
+        <ScrollReveal delay={0.15}>
+          <p className="max-reading-width text-base sm:text-lg text-[#C9CEE0] mt-3 font-sans leading-[1.75]">
+            Formal software engineering training, algorithmic certifications, and competition accolades.
+          </p>
+        </ScrollReveal>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        {/* Left Column: Education (7 cols) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* LEFT COLUMN: Academic Background & Languages (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           <div className="flex items-center gap-2.5 mb-2">
             <GraduationCap className="w-5 h-5 text-[#7CF2D4]" />
@@ -115,22 +101,14 @@ export default function Education() {
 
           <div className="space-y-5">
             {educationList.map((edu, idx) => (
-              <motion.div
-                key={edu.degree}
-                initial={{ opacity: 0, x: -20 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
-              >
-                <TiltCard
-                  floatingAnimation="slight"
-                  className="p-6 border border-white/10 hover:border-[#7CF2D4]/40 bg-[#14182C]/80"
-                >
+              <ScrollReveal key={edu.degree} delay={idx * 0.12}>
+                <div className="reading-panel-sm hover:border-[#7CF2D4]/40 transition-colors">
                   <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
                     <div>
                       <h4 className="text-lg font-bold font-heading text-[#F4F6FF]">
                         {edu.degree}
                       </h4>
-                      <div className="text-sm text-[#7CF2D4] font-medium">
+                      <div className="text-sm text-[#7CF2D4] font-medium font-mono">
                         {edu.institution}
                       </div>
                     </div>
@@ -154,24 +132,21 @@ export default function Education() {
                     </div>
                   )}
 
-                  <p className="text-xs sm:text-sm text-[#C9CEE0] font-sans leading-relaxed pt-2 border-t border-white/5">
+                  <p className="text-sm text-[#C9CEE0] font-sans leading-[1.75] pt-2 border-t border-white/5">
                     {edu.details}
                   </p>
-                </TiltCard>
-              </motion.div>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
 
-          {/* Languages Section */}
-          <div className="pt-4">
-            <TiltCard
-              floatingAnimation="slow"
-              className="p-6 border border-white/10 bg-[#14182C]/70"
-            >
+          {/* Languages Panel */}
+          <ScrollReveal delay={0.3}>
+            <div className="reading-panel-sm mt-6">
               <div className="flex items-center gap-2.5 mb-4">
                 <Languages className="w-5 h-5 text-[#A98BFF]" />
                 <h4 className="text-base font-bold font-heading text-[#F4F6FF]">
-                  Languages &amp; Communication
+                  Languages &amp; Fluency
                 </h4>
               </div>
 
@@ -193,12 +168,12 @@ export default function Education() {
                   </div>
                 ))}
               </div>
-            </TiltCard>
-          </div>
+            </div>
+          </ScrollReveal>
         </div>
 
-        {/* Right Column: Achievements & Certifications (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
+        {/* RIGHT COLUMN: Honors & Certifications (5 cols) */}
+        <div className="lg:col-span-5 space-y-5">
           <div className="flex items-center gap-2.5 mb-2">
             <Award className="w-5 h-5 text-[#A98BFF]" />
             <h3 className="text-xl font-bold font-heading text-[#F4F6FF]">
@@ -208,16 +183,10 @@ export default function Education() {
 
           <div className="space-y-4">
             {achievements.map((ach, idx) => (
-              <motion.div
-                key={ach.title}
-                initial={{ opacity: 0, x: 20 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
-              >
-                <TiltCard
-                  floatingAnimation="delayed"
+              <ScrollReveal key={ach.title} delay={idx * 0.12}>
+                <div
                   onClick={() => setSelectedBadge(ach)}
-                  className="p-5 border border-white/10 hover:border-[#A98BFF]/50 bg-[#14182C]/85 cursor-pointer group"
+                  className="reading-panel-sm hover:border-[#A98BFF]/50 cursor-pointer group transition-all"
                 >
                   <div className="flex items-start gap-4">
                     {/* Badge Thumbnail */}
@@ -248,23 +217,14 @@ export default function Education() {
                       <h4 className="text-sm sm:text-base font-bold font-heading text-[#F4F6FF] group-hover:text-[#A98BFF] transition-colors leading-snug mb-1">
                         {ach.title}
                       </h4>
-                      <p className="text-xs text-[#C9CEE0]/80 font-sans line-clamp-2">
+                      <p className="text-xs text-[#C9CEE0]/80 font-sans line-clamp-2 leading-[1.6]">
                         {ach.description}
                       </p>
                     </div>
                   </div>
-                </TiltCard>
-              </motion.div>
+                </div>
+              </ScrollReveal>
             ))}
-          </div>
-
-          {/* Quick Stat Pill */}
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-[#7CF2D4]/10 via-[#A98BFF]/10 to-transparent border border-white/10 flex items-center justify-between">
-            <div>
-              <div className="text-xs font-mono text-[#7CF2D4]">HACKERRANK CERTIFIED</div>
-              <div className="text-sm font-bold text-[#F4F6FF]">JavaScript &amp; Algorithms</div>
-            </div>
-            <span className="text-xs font-mono px-2 py-1 rounded bg-white/10 text-[#A98BFF]">Verified</span>
           </div>
         </div>
       </div>

@@ -21,19 +21,20 @@ interface DebrisItem {
   sineSpeed: number;
   sineAmp: number;
   rotSpeed: [number, number, number];
+  velocity: THREE.Vector3;
   repulsion: THREE.Vector3;
 }
 
 export default function FloatingDebris({
-  count = 18,
+  count = 14,
   isReducedMotion = false,
   pointer,
   scrollProgress,
 }: FloatingDebrisProps) {
   const groupRef = useRef<THREE.Group>(null);
-  const itemsRef = useRef<(THREE.Mesh | THREE.Group | null)[]>([]);
+  const itemsRef = useRef<(THREE.Group | null)[]>([]);
 
-  // Precompute debris objects
+  // Position debris strictly along outer flanks (3D zones) and deep background
   const debris = useMemo<DebrisItem[]>(() => {
     const types: DebrisItem["type"][] = ["icosahedron", "torus", "sphere", "octahedron"];
     const colors = ["#7CF2D4", "#A98BFF", "#FF8A5B", "#F4F6FF"];
@@ -43,26 +44,28 @@ export default function FloatingDebris({
       const type = types[i % types.length];
       const color = colors[i % colors.length];
 
-      // Distribute in 3D space around the camera and content
-      const x = (Math.random() - 0.5) * 26;
-      const y = (Math.random() - 0.5) * 32;
-      const z = -2 - Math.random() * 14;
+      // Keep x away from the center reading column (-3 to +3)
+      const isRight = i % 2 === 0;
+      const x = isRight ? 4 + Math.random() * 8 : -4 - Math.random() * 8;
+      const y = (Math.random() - 0.5) * 35;
+      const z = -4 - Math.random() * 12;
 
       list.push({
         type,
         basePos: [x, y, z],
-        scale: 0.35 + Math.random() * 0.45,
+        scale: 0.28 + Math.random() * 0.35,
         color,
         wireframe: i % 2 === 0,
-        speedY: 0.2 + Math.random() * 0.4,
-        sineSpeed: 0.4 + Math.random() * 0.8,
-        sineAmp: 0.3 + Math.random() * 0.5,
+        speedY: 0.15 + Math.random() * 0.35,
+        sineSpeed: 0.3 + Math.random() * 0.7,
+        sineAmp: 0.25 + Math.random() * 0.4,
         rotSpeed: [
+          (Math.random() - 0.5) * 0.5,
           (Math.random() - 0.5) * 0.6,
-          (Math.random() - 0.5) * 0.8,
           (Math.random() - 0.5) * 0.4,
         ],
-        repulsion: new THREE.Vector3(0, 0, 0),
+        velocity: new THREE.Vector3(),
+        repulsion: new THREE.Vector3(),
       });
     }
 
@@ -73,9 +76,9 @@ export default function FloatingDebris({
     if (!groupRef.current) return;
     const time = state.clock.getElapsedTime();
 
-    // Mouse pointer in 3D world approximation
-    const pointerWorldX = pointer.x * 12;
-    const pointerWorldY = pointer.y * 8;
+    // Mouse pointer in approximate 3D world coordinates
+    const pointerWorldX = pointer.x * 10;
+    const pointerWorldY = pointer.y * 7;
 
     itemsRef.current.forEach((mesh, index) => {
       if (!mesh) return;
@@ -83,39 +86,48 @@ export default function FloatingDebris({
       if (!item) return;
 
       if (!isReducedMotion) {
-        // Continuous upward drift + sine-wave lateral motion
+        // Continuous upward drift + sine-wave sway
         const currentY =
-          ((item.basePos[1] + time * item.speedY + scrollProgress * 18 + 25) % 50) - 25;
+          ((item.basePos[1] + time * item.speedY + scrollProgress * 14 + 25) % 50) - 25;
         const currentX =
           item.basePos[0] + Math.sin(time * item.sineSpeed + index) * item.sineAmp;
         const currentZ = item.basePos[2];
 
-        // Anti-gravity push calculation (cursor repulsion)
-        const dx = currentX - pointerWorldX;
-        const dy = currentY - pointerWorldY;
+        // Antigravity physics: pointer repulsion within 1.5 units
+        const dx = (currentX + item.repulsion.x) - pointerWorldX;
+        const dy = (currentY + item.repulsion.y) - pointerWorldY;
         const distSq = dx * dx + dy * dy;
-        const repelRadius = 4.5;
+        const repelRadius = 3.2; // approx 1.5 world units in projected scale
 
         if (distSq < repelRadius * repelRadius && distSq > 0.01) {
           const dist = Math.sqrt(distSq);
-          const force = (1 - dist / repelRadius) * 2.2;
-          const targetPushX = (dx / dist) * force;
-          const targetPushY = (dy / dist) * force;
+          const force = (1 - dist / repelRadius) * 2.5;
+          const pushX = (dx / dist) * force;
+          const pushY = (dy / dist) * force;
 
-          item.repulsion.x += (targetPushX - item.repulsion.x) * 0.12;
-          item.repulsion.y += (targetPushY - item.repulsion.y) * 0.12;
-        } else {
-          // Smooth spring relaxation back to rest
-          item.repulsion.x *= 0.92;
-          item.repulsion.y *= 0.92;
+          item.velocity.x += pushX * delta * 8;
+          item.velocity.y += pushY * delta * 8;
         }
+
+        // Spring back with damping
+        const springK = 3.5;
+        const damping = 0.88;
+
+        item.velocity.x += (-item.repulsion.x * springK) * delta;
+        item.velocity.y += (-item.repulsion.y * springK) * delta;
+
+        item.velocity.x *= damping;
+        item.velocity.y *= damping;
+
+        item.repulsion.x += item.velocity.x;
+        item.repulsion.y += item.velocity.y;
 
         // Apply positions
         mesh.position.x = currentX + item.repulsion.x;
         mesh.position.y = currentY + item.repulsion.y;
         mesh.position.z = currentZ;
 
-        // Slow rotation
+        // Rotation
         mesh.rotation.x += item.rotSpeed[0] * delta;
         mesh.rotation.y += item.rotSpeed[1] * delta;
         mesh.rotation.z += item.rotSpeed[2] * delta;
@@ -140,7 +152,7 @@ export default function FloatingDebris({
               <meshStandardMaterial
                 color="#0E1226"
                 emissive={item.color}
-                emissiveIntensity={0.6}
+                emissiveIntensity={0.5}
                 roughness={0.2}
                 metalness={0.8}
                 wireframe={item.wireframe}
@@ -150,11 +162,11 @@ export default function FloatingDebris({
 
           {item.type === "torus" && (
             <mesh>
-              <torusGeometry args={[0.9, 0.22, 16, 32]} />
+              <torusGeometry args={[0.85, 0.2, 16, 32]} />
               <meshStandardMaterial
                 color="#0E1226"
                 emissive={item.color}
-                emissiveIntensity={0.5}
+                emissiveIntensity={0.45}
                 roughness={0.3}
                 metalness={0.7}
               />
@@ -163,28 +175,26 @@ export default function FloatingDebris({
 
           {item.type === "sphere" && (
             <mesh>
-              <sphereGeometry args={[0.85, 24, 24]} />
+              <sphereGeometry args={[0.8, 24, 24]} />
               <meshPhysicalMaterial
                 color={item.color}
                 emissive={item.color}
                 emissiveIntensity={0.2}
                 roughness={0.15}
-                metalness={0.1}
                 transmission={0.85}
-                thickness={0.5}
                 transparent
-                opacity={0.65}
+                opacity={0.6}
               />
             </mesh>
           )}
 
           {item.type === "octahedron" && (
             <mesh>
-              <octahedronGeometry args={[0.9, 0]} />
+              <octahedronGeometry args={[0.85, 0]} />
               <meshStandardMaterial
-                color="#14182C"
+                color="#0E1226"
                 emissive={item.color}
-                emissiveIntensity={0.5}
+                emissiveIntensity={0.45}
                 roughness={0.2}
                 metalness={0.9}
               />

@@ -7,6 +7,10 @@ import Footer from "@/components/sections/Footer";
 import CustomCursor from "@/components/ui/CustomCursor";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import AntigravityCanvas from "@/components/three/AntigravityCanvas";
+import Preloader from "@/components/ui/Preloader";
+import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
+import DotNav from "@/components/ui/DotNav";
+import CommandPalette from "@/components/ui/CommandPalette";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -129,6 +133,18 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} antialiased bg-[#07080F] text-[#F4F6FF] selection:bg-[#7CF2D4]/20 selection:text-[#7CF2D4] relative`}
       >
+        {/* Particle Assembly Preloader (Curtain Lift) */}
+        <Preloader />
+
+        {/* Top Scroll Progress Bar */}
+        <ScrollProgressBar />
+
+        {/* Right-Side Section Dot Navigation */}
+        <DotNav />
+
+        {/* Spotlight Command Palette (Cmd+K) */}
+        <CommandPalette />
+
         <SmoothScroll>
           {/* Subtle noise grain */}
           <div className="noise-bg" aria-hidden="true" />
@@ -142,7 +158,7 @@ export default function RootLayout({
           {/* Glass Navigation Bar */}
           <Navbar />
 
-          {/* Page Sections */}
+          {/* Main Sections Flow */}
           <main className="relative z-10 flex flex-col items-center w-full min-h-screen">
             {children}
           </main>
