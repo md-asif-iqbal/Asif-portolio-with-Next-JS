@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD. Asif Iqbal — Software Engineer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Calibri', 'Segoe UI', Helvetica, Arial, sans-serif;
+            color: #2b2b2b;
+            background: #d6d6d6;
+            line-height: 1.42;
+            font-size: 10pt;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* ——— Each page is exactly A4 ——— */
+        .page {
+            width: 8.27in;
+            min-height: 11.69in;
+            margin: 20px auto;
+            background: #fff;
+            padding: 0.30in 0.48in;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page + .page { margin-top: 30px; }
+
+        /* Force page break between page 1 and page 2 */
+        .page-1 { page-break-after: always; break-after: page; }
+
+        /* ——— Download Button ——— */
+        .dl-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #2d2d2d;
+            color: #fff;
+            border: none;
+            padding: 12px 22px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+            transition: background 0.2s;
+        }
+        .dl-btn:hover { background: #444; }
+
+        /* ——— Header ——— */
+        .hdr {
+            text-align: center;
+            padding-bottom: 5px;
+            border-bottom: 2.2px solid #2d2d2d;
+            margin-bottom: 6px;
+        }
+
+        .hdr h1 {
+            font-size: 20pt;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: 2.2px;
+        }
+
+        .hdr .role {
+            font-size: 10pt;
+            font-weight: 600;
+            color: #505050;
+            letter-spacing: 1.8px;
+            margin-bottom: 3px;
+        }
+
+        .cline {
+            font-size: 9.2pt;
+            color: #3a3a3a;
+            line-height: 1.6;
+        }
+
+        .cline a { color: #3a3a3a; text-decoration: none; }
+        .cline a:hover { text-decoration: underline; }
+        .sep { color: #aaa; margin: 0 5px; }
+
+        /* ——— Sections ——— */
+        .sec { margin-bottom: 6px; }
+
+        .sec-t {
+            font-size: 10pt;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            border-bottom: 1.2px solid #3a3a3a;
+            padding-bottom: 2px;
+            margin-bottom: 5px;
+        }
+
+        /* ——— Summary ——— */
+        .sum {
+            color: #383838;
+            text-align: justify;
+            line-height: 1.42;
+            font-size: 9.3pt;
+        }
+
+        /* ——— Skills ——— */
+        .sk-tbl { width: 100%; border-collapse: collapse; }
+        .sk-tbl td { padding: 1.2px 0; font-size: 9.3pt; vertical-align: top; line-height: 1.38; }
+        .sk-tbl .lb { font-weight: 700; color: #1a1a1a; width: 138px; white-space: nowrap; padding-right: 6px; }
+        .sk-tbl .vl { color: #383838; }
+
+        /* ——— Experience ——— */
+        .xp { margin-bottom: 6px; }
+        .xp:last-child { margin-bottom: 0; }
+
+        .xp-r1 { display: flex; justify-content: space-between; align-items: baseline; }
+        .xp-co { font-size: 10pt; font-weight: 700; color: #1a1a1a; }
+        .xp-loc { font-size: 9pt; color: #606060; }
+
+        .xp-r2 { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+        .xp-ti { font-size: 9.6pt; font-weight: 600; color: #404040; font-style: italic; }
+        .xp-dt { font-size: 9pt; color: #606060; }
+
+        ul.bl { list-style: disc; padding-left: 16px; }
+        ul.bl li { margin-bottom: 1.5px; color: #383838; line-height: 1.38; font-size: 9.2pt; text-align: justify; }
+
+        /* ——— Projects ——— */
+        .pj { margin-bottom: 10px; }
+        .pj:last-child { margin-bottom: 0; }
+
+        .pj-r1 { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0; }
+        .pj-nm { font-size: 10pt; font-weight: 700; color: #1a1a1a; }
+        .pj-lk { font-size: 8.5pt; color: #505050; text-decoration: none; font-weight: 500; letter-spacing: 0.3px; }
+        .pj-lk:hover { text-decoration: underline; }
+
+        .pj-st { font-size: 8.6pt; color: #585858; margin-bottom: 2px; }
+        .pj-st strong { color: #2b2b2b; }
+
+        /* ——— Education ——— */
+        .ed { margin-bottom: 5px; }
+        .ed-r1 { display: flex; justify-content: space-between; align-items: baseline; }
+        .ed-dg { font-size: 10pt; font-weight: 700; color: #1a1a1a; }
+        .ed-dt { font-size: 9pt; color: #606060; }
+        .ed-sc { font-size: 9.5pt; color: #404040; font-style: italic; }
+        .ed-gp { font-size: 9pt; color: #505050; }
+
+        /* ——— Other ——— */
+        .lang-l { font-size: 9.6pt; color: #383838; }
+        .lang-l strong { color: #1a1a1a; }
+
+        /* ——— Print ——— */
+        @media print {
+            body { background: #fff; margin: 0; padding: 0; }
+            .page {
+                box-shadow: none;
+                margin: 0 !important;
+                padding: 0.35in 0.48in;
+                width: 100%;
+                min-height: auto;
+                max-height: none;
+                overflow: visible;
+            }
+            .page + .page { margin-top: 0 !important; }
+            .page-1 { page-break-after: always; break-after: page; }
+            .page-2 { page-break-after: avoid; break-after: avoid; }
+            .dl-btn { display: none !important; }
+        }
+
+        @page { margin: 0; size: A4; }
+    </style>
+</head>
+<body>
+
+<button class="dl-btn" onclick="window.print()">&#11123; Download PDF</button>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page page-1">
+
+    <!-- HEADER -->
+    <header class="hdr">
+        <h1>MD. ASIF IQBAL</h1>
+        <div class="role">SOFTWARE ENGINEER</div>
+        <div class="cline">
+            +88 01715-779924
+            <span class="sep">|</span>
+            <a href="mailto:md.asifiqbal2008@gmail.com">md.asifiqbal2008@gmail.com</a>
+            <span class="sep">|</span>
+            Badda, Dhaka, Bangladesh
+        </div>
+        <div class="cline">
+            <a href="https://linkedin.com/in/md-asif-iqbal-652473185/" target="_blank">LinkedIn</a>
+            <span class="sep">|</span>
+            <a href="https://github.com/md-asif-iqbal" target="_blank">GitHub</a>
+            <span class="sep">|</span>
+            <a href="https://asif-portfolio-three.vercel.app/" target="_blank">Portfolio</a>
+        </div>
+    </header>
+
+    <!-- SUMMARY -->
+    <section class="sec">
+        <h2 class="sec-t">Summary</h2>
+        <p class="sum">Software Engineer with 4+ years of professional experience building production-grade web applications using the MERN stack, Next.js, TypeScript, and Nest.js across 3 technology companies. Skilled in developing AI-driven SaaS products, enterprise POS/ERP systems, and large-scale community platforms. Focused on writing clean, maintainable code, architecting secure REST APIs, responsive design, and cross-browser compatibility. Proven ability in database optimization, RBAC security, and CI/CD workflows within Agile/Scrum teams.</p>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="sec">
+        <h2 class="sec-t">Technical Skills</h2>
+        <table class="sk-tbl">
+            <tr>
+                <td class="lb">Languages</td>
+                <td class="vl">JavaScript (ES6+), TypeScript, Python, C++, HTML5, CSS3</td>
+            </tr>
+            <tr>
+                <td class="lb">Frontend</td>
+                <td class="vl">React.js, Next.js, Tailwind CSS, Shadcn UI, Bootstrap, Material UI, Redux, Zustand</td>
+            </tr>
+            <tr>
+                <td class="lb">Backend</td>
+                <td class="vl">Node.js, Express.js, Nest.js, Django, REST API Design, Server-Side Rendering (SSR)</td>
+            </tr>
+            <tr>
+                <td class="lb">Databases</td>
+                <td class="vl">MongoDB, MySQL, PostgreSQL, Mongoose ODM, Schema Indexing, Query Optimization, Redis</td>
+            </tr>
+            <tr>
+                <td class="lb">Auth &amp; Security</td>
+                <td class="vl">JWT, OAuth 2.0, Google Auth, Firebase Auth, RBAC, OWASP Best Practices</td>
+            </tr>
+            <tr>
+                <td class="lb">Testing &amp; QA</td>
+                <td class="vl">Jest, React Testing Library, Postman, Manual QA, Unit &amp; Integration Testing</td>
+            </tr>
+            <tr>
+                <td class="lb">DevOps &amp; Tools</td>
+                <td class="vl">Git, GitHub Actions, CI/CD, Vercel, Netlify, Firebase, Docker, Figma, VS Code, Jira</td>
+            </tr>
+            <tr>
+                <td class="lb">AI &amp; APIs</td>
+                <td class="vl">Google Gemini AI, OpenAI API, REST APIs, WebRTC, Third-party Integrations</td>
+            </tr>
+            <tr>
+                <td class="lb">Other</td>
+                <td class="vl">Responsive Web Design, Cross-browser Compatibility, SDLC, Agile (Scrum), Code Review, Debugging</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="sec" style="margin-bottom:0;">
+        <h2 class="sec-t">Professional Experience</h2>
+
+        <!-- Revinr -->
+        <div class="xp">
+            <div class="xp-r1">
+                <span class="xp-co">Revinr</span>
+                <span class="xp-loc">Dhaka, Bangladesh</span>
+            </div>
+            <div class="xp-r2">
+                <span class="xp-ti">Software Engineer</span>
+                <span class="xp-dt">Nov 2025 &ndash; Present</span>
+            </div>
+            <ul class="bl">
+                <li>Contribute to the design and development of scalable web applications using JavaScript, TypeScript, React, Next.js, Node.js, and modern cloud technologies.</li>
+                <li>Developed and optimized the frontend architecture for Bridge to Bangladesh (bridgetobd.org), a large-scale community engagement platform serving thousands of active users.</li>
+                <li>Built dynamic, responsive user interfaces, real-time notification systems, and interactive dashboards using Next.js, React.js, and Tailwind CSS.</li>
+                <li>Collaborated with backend teams to integrate REST APIs seamlessly, ensuring high-performance, accessible, and secure user experiences.</li>
+            </ul>
+        </div>
+
+        <!-- Naasmind -->
+        <div class="xp">
+            <div class="xp-r1">
+                <span class="xp-co">Naasmind</span>
+                <span class="xp-loc">Dhaka, Bangladesh</span>
+            </div>
+            <div class="xp-r2">
+                <span class="xp-ti">Software Engineer</span>
+                <span class="xp-dt">Nov 2025 &ndash; Nov 2026</span>
+            </div>
+            <ul class="bl">
+                <li>Owned end-to-end development of multiple SaaS products using Next.js, React, Node.js, and MongoDB, serving hundreds of active users.</li>
+                <li>Designed and shipped an AI-powered interview platform leveraging Google Gemini for resume parsing, question generation, and candidate evaluation.</li>
+                <li>Architected an enterprise POS/ERP system with billing, inventory, HR payroll, multi-branch reporting, and financial ledgers.</li>
+                <li>Implemented JWT, Google OAuth, and granular RBAC across all products; managed Vercel deployments with CI/CD pipelines and 80%+ test coverage.</li>
+            </ul>
+        </div>
+
+        <!-- BulipeTech Ltd. -->
+        <div class="xp">
+            <div class="xp-r1">
+                <span class="xp-co">BulipeTech Ltd.</span>
+                <span class="xp-loc">Dhaka, Bangladesh</span>
+            </div>
+            <div class="xp-r2">
+                <span class="xp-ti">Software Engineer</span>
+                <span class="xp-dt">Feb 2023 &ndash; Sep 2025</span>
+            </div>
+            <ul class="bl">
+                <li>Shipped three full-stack enterprise applications from scratch, each optimized for performance, scalability, and data security.</li>
+                <li>Led frontend and backend development of an enterprise POS product with real-time billing, stock tracking, and reporting dashboards.</li>
+                <li>Mentored two junior developers through code reviews, pair programming, and structured onboarding sessions.</li>
+                <li>Built reusable React components with Context API for state management, cutting new-feature development time by about 25%.</li>
+                <li>Integrated REST APIs and third-party services into dashboards; improved MongoDB performance by 30% via indexing and caching; reduced page load times by roughly 35%.</li>
+            </ul>
+        </div>
+    </section>
+
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page page-2">
+
+    <!-- PROJECTS -->
+    <section class="sec">
+        <h2 class="sec-t">Key Projects</h2>
+
+        <!-- Bridge to BD -->
+        <div class="pj">
+            <div class="pj-r1">
+                <span class="pj-nm">Bridge to Bangladesh</span>
+                <a class="pj-lk" href="https://bridgetobd.org/" target="_blank">View Project</a>
+            </div>
+            <div class="pj-st"><strong>Stack:</strong> Next.js, React.js, Tailwind CSS, TypeScript, REST APIs</div>
+            <ul class="bl">
+                <li>Engineered the frontend for a comprehensive community platform connecting the global Bangladeshi diaspora with local development initiatives.</li>
+                <li>Implemented secure user authentication flows, dynamic member directories, interactive community circles, and real-time notification drops.</li>
+                <li>Optimized web performance, media delivery, and cross-browser compatibility to ensure a seamless and accessible user experience across all devices.</li>
+            </ul>
+        </div>
+
+        <!-- AI Interview -->
+        <div class="pj">
+            <div class="pj-r1">
+                <span class="pj-nm">AI-Based Interview System</span>
+                <a class="pj-lk" href="https://ai-based-interview-systems.vercel.app" target="_blank">View Project</a>
+            </div>
+            <div class="pj-st"><strong>Stack:</strong> Next.js, React, Node.js, MongoDB, Google Gemini AI, WebRTC, Tailwind CSS</div>
+            <ul class="bl">
+                <li>AI hiring platform with Gemini-powered resume parsing, smart question generation, and live answer scoring.</li>
+                <li>Secure video interviews with face detection, tab-switch monitoring, full-screen enforcement, and anti-cheat proctoring.</li>
+                <li>Intelligent resume-to-job matching engine with weighted scoring and detailed skill-gap analysis.</li>
+                <li>Dual dashboards for Recruiters (post jobs, review AI reports) and Candidates (browse jobs, take interviews).</li>
+            </ul>
+        </div>
+
+        <!-- BD Shoes -->
+        <div class="pj">
+            <div class="pj-r1">
+                <span class="pj-nm">BD Shoes &mdash; Footwear E-Commerce Platform</span>
+                <a class="pj-lk" href="https://bdshoe.com" target="_blank">View Project</a>
+            </div>
+            <div class="pj-st"><strong>Stack:</strong> Next.js 16, React 19, TypeScript, Tailwind CSS, Zustand, TanStack Query, REST APIs</div>
+            <ul class="bl">
+                <li>Developed a high-performance modern e-commerce storefront with dynamic product catalogs, category filtering, and instant search.</li>
+                <li>Engineered shopping cart, wishlist, and checkout flows with Zustand state management and optimized REST API data fetching.</li>
+                <li>Built responsive mobile-first UI with modern sliders, real-time inventory indicators, customer review management, and SEO metadata.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="sec">
+        <h2 class="sec-t">Education</h2>
+        <div class="ed">
+            <div class="ed-r1">
+                <span class="ed-dg">B.Sc. in Software Engineering</span>
+                <span class="ed-dt">2019 &ndash; 2024</span>
+            </div>
+            <div class="ed-sc">United International University (UIU), Dhaka</div>
+            <div class="ed-gp">Major: Software Engineering</div>
+        </div>
+        <div class="ed">
+            <div class="ed-r1">
+                <span class="ed-dg">Higher Secondary Certificate (HSC) &mdash; Science</span>
+                <span class="ed-dt">2017 &ndash; 2019</span>
+            </div>
+            <div class="ed-sc">Adhyapak Abdul Majid College, Cumilla</div>
+            <div class="ed-gp">GPA: 5.00 / 5.00</div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="sec">
+        <h2 class="sec-t">Certifications &amp; Achievements</h2>
+        <ul class="bl">
+            <li>HackerRank &ndash; JavaScript (Intermediate): Advanced JS concepts and problem-solving.</li>
+            <li>HackerRank &ndash; Problem Solving (Basic): Algorithms and logical reasoning.</li>
+            <li>UIU CSE Project Show Competition &ndash; 1st Runner-up, 2023.</li>
+        </ul>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section class="sec" style="margin-bottom:0;">
+        <h2 class="sec-t">Languages</h2>
+        <div class="lang-l">
+            <strong>Bangla</strong> &mdash; Native
+            &nbsp;&nbsp;&nbsp;
+            <strong>English</strong> &mdash; Fluent (professional working proficiency)
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
