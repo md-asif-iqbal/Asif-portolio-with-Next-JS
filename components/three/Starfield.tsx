@@ -6,40 +6,29 @@ import * as THREE from "three";
 
 interface StarfieldProps {
   isReducedMotion?: boolean;
+  accent?: string;
 }
 
-export default function Starfield({ isReducedMotion = false }: StarfieldProps) {
+export default function Starfield({ isReducedMotion = false, accent = "#7CF2D4" }: StarfieldProps) {
   const layer1Ref = useRef<THREE.Points>(null);
   const layer2Ref = useRef<THREE.Points>(null);
   const layer3Ref = useRef<THREE.Points>(null);
   const gridRef = useRef<THREE.GridHelper>(null);
 
-  // Generate 3 parallax layers with tiny, dim stars so they never look like text noise
+  // Generate 3 parallax layers with tiny stars
   const generateStars = (count: number, zMin: number, zMax: number) => {
     const pos = new Float32Array(count * 3);
-    const col = new Float32Array(count * 3);
-
-    const mint = new THREE.Color("#7CF2D4");
-    const violet = new THREE.Color("#A98BFF");
-    const white = new THREE.Color("#F4F6FF");
-
     for (let i = 0; i < count; i++) {
       pos[i * 3] = (Math.random() - 0.5) * 60;
       pos[i * 3 + 1] = (Math.random() - 0.5) * 80;
       pos[i * 3 + 2] = zMin + Math.random() * (zMax - zMin);
-
-      const r = Math.random();
-      const c = r < 0.4 ? mint : r < 0.75 ? violet : white;
-      col[i * 3] = c.r;
-      col[i * 3 + 1] = c.g;
-      col[i * 3 + 2] = c.b;
     }
-    return { positions: pos, colors: col };
+    return pos;
   };
 
-  const l1 = useMemo(() => generateStars(600, -5, 5), []);
-  const l2 = useMemo(() => generateStars(800, -15, -5), []);
-  const l3 = useMemo(() => generateStars(1000, -30, -15), []);
+  const l1Positions = useMemo(() => generateStars(600, -5, 5), []);
+  const l2Positions = useMemo(() => generateStars(800, -15, -5), []);
+  const l3Positions = useMemo(() => generateStars(1000, -30, -15), []);
 
   useFrame((_, delta) => {
     if (isReducedMotion) return;
@@ -81,14 +70,13 @@ export default function Starfield({ isReducedMotion = false }: StarfieldProps) {
       {/* Layer 1 (Nearest, tiny, low opacity) */}
       <points ref={layer1Ref}>
         <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[l1.positions, 3]} />
-          <bufferAttribute attach="attributes-color" args={[l1.colors, 3]} />
+          <bufferAttribute attach="attributes-position" args={[l1Positions, 3]} />
         </bufferGeometry>
         <pointsMaterial
           size={0.06}
-          vertexColors
+          color={accent}
           transparent
-          opacity={0.35}
+          opacity={0.4}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
         />
@@ -97,12 +85,11 @@ export default function Starfield({ isReducedMotion = false }: StarfieldProps) {
       {/* Layer 2 (Mid-distance) */}
       <points ref={layer2Ref}>
         <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[l2.positions, 3]} />
-          <bufferAttribute attach="attributes-color" args={[l2.colors, 3]} />
+          <bufferAttribute attach="attributes-position" args={[l2Positions, 3]} />
         </bufferGeometry>
         <pointsMaterial
           size={0.05}
-          vertexColors
+          color="#F4F6FF"
           transparent
           opacity={0.3}
           blending={THREE.AdditiveBlending}
@@ -113,12 +100,11 @@ export default function Starfield({ isReducedMotion = false }: StarfieldProps) {
       {/* Layer 3 (Deep background) */}
       <points ref={layer3Ref}>
         <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[l3.positions, 3]} />
-          <bufferAttribute attach="attributes-color" args={[l3.colors, 3]} />
+          <bufferAttribute attach="attributes-position" args={[l3Positions, 3]} />
         </bufferGeometry>
         <pointsMaterial
           size={0.04}
-          vertexColors
+          color={accent}
           transparent
           opacity={0.25}
           blending={THREE.AdditiveBlending}
@@ -129,29 +115,18 @@ export default function Starfield({ isReducedMotion = false }: StarfieldProps) {
       {/* Perspective Grid Floor fading into distance */}
       <gridHelper
         ref={gridRef}
-        args={[80, 40, "#A98BFF", "#14182C"]}
+        args={[80, 40, accent, "#101528"]}
         position={[0, -22, -10]}
         rotation={[0, 0, 0]}
       />
 
-      {/* Faint ambient light rays */}
+      {/* Faint ambient light ray */}
       <mesh position={[-12, 10, -15]} rotation={[0.4, -0.3, -0.6]}>
         <planeGeometry args={[18, 45]} />
         <meshBasicMaterial
-          color="#7CF2D4"
+          color={accent}
           transparent
           opacity={0.02}
-          side={THREE.DoubleSide}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
-      </mesh>
-      <mesh position={[14, 12, -18]} rotation={[-0.3, 0.4, 0.5]}>
-        <planeGeometry args={[16, 45]} />
-        <meshBasicMaterial
-          color="#A98BFF"
-          transparent
-          opacity={0.018}
           side={THREE.DoubleSide}
           blending={THREE.AdditiveBlending}
           depthWrite={false}

@@ -16,13 +16,19 @@ export interface Project {
   images: string[];
 }
 
+export interface ExperienceHighlight {
+  text: string;
+  icon: string;
+}
+
 export interface Experience {
   company: string;
   role: string;
   location: string;
   period: string;
   current?: boolean;
-  highlights: string[];
+  summary: string;
+  highlights: ExperienceHighlight[];
   technologies: string[];
 }
 
@@ -51,6 +57,13 @@ export interface Education {
   details?: string;
 }
 
+export interface Reference {
+  name: string;
+  role: string;
+  company: string;
+  email: string;
+}
+
 export const RESUME_DATA = {
   personal: {
     name: "MD. ASIF IQBAL",
@@ -63,7 +76,7 @@ export const RESUME_DATA = {
     availability: "Available for high-impact opportunities",
     tagline: "I build web products that feel weightless: AI-driven SaaS, enterprise POS/ERP systems and community platforms.",
     summary:
-      "Software Engineer with 4+ years of professional experience building production-grade web applications using the MERN stack, Next.js, TypeScript, and Nest.js across 3 technology companies. Skilled in developing AI-driven SaaS products, enterprise POS/ERP systems, and large-scale community platforms. Focused on writing clean, maintainable code, architecting secure REST APIs, responsive design, and cross-browser compatibility. Proven ability in database optimization, RBAC security, and CI/CD workflows within Agile/Scrum teams.",
+      "Software Engineer with 3+ years of professional experience building production-grade web applications using the MERN stack, Next.js, TypeScript, and Nest.js across 3 technology companies. Skilled in developing AI-driven SaaS products, enterprise POS/ERP systems, and large-scale community platforms. Focused on writing clean, maintainable code, architecting secure REST APIs, responsive design, and cross-browser compatibility. Proven ability in database optimization, RBAC security, and CI/CD workflows within Agile/Scrum teams.",
     social: {
       github: "https://github.com/md-asif-iqbal",
       linkedin: "https://linkedin.com/in/md-asif-iqbal-652473185/",
@@ -73,7 +86,7 @@ export const RESUME_DATA = {
   },
 
   stats: [
-    { label: "Years Experience", value: 4, suffix: "+", description: "Production web applications" },
+    { label: "Years Experience", value: 3, suffix: "+ Years", description: "Production web applications" },
     { label: "Tech Companies", value: 3, suffix: "", description: "Agile engineering teams" },
     { label: "MongoDB Query Speedup", value: 30, suffix: "%", description: "Query optimization & cache" },
     { label: "Faster Page Loads", value: 35, suffix: "%", description: "SSR & bundle optimization" },
@@ -90,10 +103,10 @@ export const RESUME_DATA = {
   ],
 
   quickBadges: [
-    { label: "4+ Years Experience", icon: "Clock" },
-    { label: "Next.js 15 & React 19", icon: "Zap" },
-    { label: "Google Gemini AI SaaS", icon: "Cpu" },
-    { label: "RBAC & Enterprise ERP", icon: "ShieldCheck" },
+    { label: "3+ Years Experience", shortLabel: "3+ Years Exp", icon: "Clock" },
+    { label: "Next.js 15 & React 19", shortLabel: "Next.js 15 & React", icon: "Layers" },
+    { label: "Google Gemini AI SaaS", shortLabel: "Gemini AI SaaS", icon: "Cpu" },
+    { label: "RBAC & Enterprise ERP", shortLabel: "RBAC & Enterprise", icon: "ShieldCheck" },
   ],
 
   aboutTags: [
@@ -241,26 +254,50 @@ export const RESUME_DATA = {
       company: "Revinr",
       role: "Software Engineer",
       location: "Dhaka, Bangladesh",
-      period: "Nov 2025 – Present",
+      period: "May 2026 – Present",
       current: true,
+      summary:
+        "Engineered production web applications, community networks, and ERP workflows across Bridge to Bangladesh, SAMS 360, and OMS v2.",
       highlights: [
-        "Contribute to the design and development of scalable web applications using JavaScript, TypeScript, React, Next.js, Node.js, and modern cloud technologies.",
-        "Developed and optimized the frontend architecture for Bridge to Bangladesh (bridgetobd.org), a large-scale community engagement platform serving thousands of active users.",
-        "Built dynamic, responsive user interfaces, real-time notification systems, and interactive dashboards using Next.js, React.js, and Tailwind CSS.",
-        "Collaborated with backend teams to integrate REST APIs seamlessly, ensuring high-performance, accessible, and secure user experiences.",
+        {
+          text: "Architected scalable frontend and dynamic directory modules for Bridge to Bangladesh (bridgetobd.org), connecting 5,000+ diaspora members.",
+          icon: "Layers",
+        },
+        {
+          text: "Delivered full-stack features, inventory/order tracking modules, and REST APIs across SAMS 360 and OMS v2 while resolving 40+ production bug fixes.",
+          icon: "Activity",
+        },
+        {
+          text: "Built dynamic, responsive user interfaces, real-time notification feeds, and sub-second SSR hydration using Next.js 15, React 19, and Tailwind CSS.",
+          icon: "ShieldCheck",
+        },
+        {
+          text: "Collaborated with cross-functional engineering teams to integrate scalable microservices, ensuring high-performance and accessible experiences.",
+          icon: "Cpu",
+        },
       ],
-      technologies: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "Node.js", "REST APIs", "WebSocket"],
+      technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Node.js", "REST APIs", "WebSocket"],
     },
     {
       company: "Naasmind",
       role: "Software Engineer",
       location: "Dhaka, Bangladesh",
-      period: "Nov 2025 – Nov 2026",
+      period: "Nov 2025 – Apr 2026",
+      summary:
+        "Spearheaded full-stack engineering of AI recruitment engines and multi-branch enterprise POS & ERP platforms.",
       highlights: [
-        "Owned end-to-end development of multiple SaaS products using Next.js, React, Node.js, and MongoDB, serving hundreds of active enterprise users.",
-        "Designed and shipped an AI-powered interview platform leveraging Google Gemini for automated resume parsing, contextual question generation, and candidate evaluation.",
-        "Architected an enterprise POS/ERP system with real-time billing, inventory management, HR payroll, multi-branch reporting, and financial ledgers.",
-        "Implemented JWT, Google OAuth, and granular RBAC across all products; managed Vercel deployments with CI/CD pipelines maintaining 80%+ test coverage.",
+        {
+          text: "Shipped automated AI interview platform with Google Gemini AI for contextual resume analysis, dynamic question generation, and WebRTC video proctoring.",
+          icon: "Cpu",
+        },
+        {
+          text: "Architected multi-tenant POS & ERP suite featuring real-time multi-branch billing, inventory tracking, HR payroll, and automated financial ledgers.",
+          icon: "Database",
+        },
+        {
+          text: "Enforced bank-grade OAuth/JWT with granular RBAC security and automated CI/CD deployment pipelines maintaining 80%+ test coverage.",
+          icon: "Lock",
+        },
       ],
       technologies: ["Next.js", "React", "Node.js", "MongoDB", "Google Gemini AI", "WebRTC", "RBAC", "CI/CD"],
     },
@@ -269,12 +306,21 @@ export const RESUME_DATA = {
       role: "Software Engineer",
       location: "Dhaka, Bangladesh",
       period: "Feb 2023 – Sep 2025",
+      summary:
+        "Engineered production-grade enterprise software systems and core database architectures from ground zero.",
       highlights: [
-        "Shipped three full-stack enterprise applications from scratch, each optimized for performance, scalability, and data security.",
-        "Led frontend and backend development of an enterprise POS product with real-time billing, stock tracking, and analytical reporting dashboards.",
-        "Mentored two junior developers through code reviews, pair programming, and structured technical onboarding sessions.",
-        "Built reusable React components with Context API for state management, cutting new-feature development turnaround time by ~25%.",
-        "Integrated REST APIs and third-party services into dashboards; improved MongoDB query performance by 30% via schema indexing and caching; reduced page load times by roughly 35%.",
+        {
+          text: "Shipped 3 production full-stack web applications from zero to deployment, leading architecture for a real-time multi-branch POS system.",
+          icon: "Terminal",
+        },
+        {
+          text: "Boosted MongoDB query throughput by 30% via compound indexing and caching; reduced initial page load times by 35% through SSR code-splitting.",
+          icon: "TrendingUp",
+        },
+        {
+          text: "Authored modular React component design systems cutting feature turnaround by 25%; mentored 2 junior developers on code quality and clean architecture.",
+          icon: "Code2",
+        },
       ],
       technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "Context API", "REST APIs"],
     },
@@ -308,8 +354,6 @@ export const RESUME_DATA = {
       ],
       images: [
         "/projects/bridge-to-bd-1.webp",
-        "/projects/bridge-to-bd-2.webp",
-        "/projects/bridge-to-bd-3.webp",
       ],
     },
     {
@@ -339,8 +383,6 @@ export const RESUME_DATA = {
       ],
       images: [
         "/projects/ai-interview-1.webp",
-        "/projects/ai-interview-2.webp",
-        "/projects/ai-interview-3.webp",
       ],
     },
     {
@@ -370,8 +412,6 @@ export const RESUME_DATA = {
       ],
       images: [
         "/projects/bd-shoes-1.webp",
-        "/projects/bd-shoes-2.webp",
-        "/projects/bd-shoes-3.webp",
       ],
     },
   ] as Project[],
@@ -381,7 +421,7 @@ export const RESUME_DATA = {
       degree: "B.Sc. in Software Engineering",
       institution: "United International University (UIU)",
       location: "Dhaka, Bangladesh",
-      period: "2019 – 2024",
+      period: "2019 – 2023",
       major: "Software Engineering",
       details: "Comprehensive coursework in Data Structures, Algorithms, Software Architecture, Database Systems, Web Engineering, and Agile Methodologies.",
     },
@@ -389,9 +429,9 @@ export const RESUME_DATA = {
       degree: "Higher Secondary Certificate (HSC) — Science",
       institution: "Adhyapak Abdul Majid College",
       location: "Cumilla, Bangladesh",
-      period: "2017 – 2019",
-      grade: "GPA: 5.00 / 5.00",
-      details: "Graduated with perfect GPA 5.00 in Science division with distinction in Mathematics and Physics.",
+      period: "2016 – 2018",
+      grade: "GPA: 4.20 / 5.00",
+      details: "Graduated with GPA 4.20 in Science division with distinction in Mathematics and Physics.",
     },
   ] as Education[],
 
@@ -423,4 +463,13 @@ export const RESUME_DATA = {
     { name: "Bangla", proficiency: "Native" },
     { name: "English", proficiency: "Fluent (Professional working proficiency)" },
   ],
+
+  references: [
+    {
+      name: "Sk Zobaid Ur Rahman",
+      role: "Sr. AI Engineer",
+      company: "OfficeCrave",
+      email: "zobaid@officecrave.com",
+    },
+  ] as Reference[],
 };

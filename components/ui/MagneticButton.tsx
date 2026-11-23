@@ -11,7 +11,7 @@ interface MagneticButtonProps {
   download?: string;
   target?: string;
   rel?: string;
-  variant?: "primary" | "secondary" | "rotating-border" | "ghost";
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "rotating-border";
   ariaLabel?: string;
 }
 
@@ -52,13 +52,15 @@ export default function MagneticButton({
 
   const variantClasses = {
     primary:
-      "bg-gradient-to-r from-[#7CF2D4] to-[#A98BFF] text-[#07080F] font-bold shadow-[0_0_25px_rgba(124,242,212,0.35)] hover:shadow-[0_0_35px_rgba(169,139,255,0.5)]",
+      "bg-[var(--accent,#7CF2D4)] text-[#07080F] border-2 border-[var(--accent,#7CF2D4)] font-bold shadow-[0_0_16px_rgba(124,242,212,0.25)] hover:bg-[#8FF6DC]",
     secondary:
-      "bg-[#14182C] text-[#F4F6FF] border border-white/15 hover:border-[#7CF2D4]/50 shadow-lg hover:shadow-[0_0_20px_rgba(124,242,212,0.15)]",
+      "bg-transparent text-[#F4F6FF] border-2 border-[#F4F6FF] font-semibold hover:bg-[#F4F6FF] hover:text-[#07080F]",
+    outline:
+      "bg-transparent text-[var(--accent,#7CF2D4)] border-2 border-[var(--accent,#7CF2D4)] font-semibold hover:bg-[var(--accent,#7CF2D4)] hover:text-[#07080F]",
     "rotating-border":
-      "rotating-gradient-button bg-[#0E1226] text-[#F4F6FF] font-semibold shadow-lg hover:shadow-[0_0_25px_rgba(124,242,212,0.25)]",
+      "bg-transparent text-[var(--accent,#7CF2D4)] border-2 border-[var(--accent,#7CF2D4)] font-semibold hover:bg-[var(--accent,#7CF2D4)] hover:text-[#07080F]",
     ghost:
-      "bg-white/5 text-[#C9CEE0] border border-white/10 hover:border-[#7CF2D4]/40 hover:text-[#F4F6FF]",
+      "bg-white/5 text-[#D5DAEA] border border-white/10 hover:border-[var(--accent,#7CF2D4)] hover:text-[#F4F6FF]",
   };
 
   const sharedStyle: React.CSSProperties = {
@@ -73,7 +75,7 @@ export default function MagneticButton({
       onMouseLeave={handleMouseLeave}
       style={sharedStyle}
       className={cn(
-        "inline-flex items-center justify-center gap-2.5 px-6 py-3 min-h-[44px] rounded-xl text-sm font-semibold transition-colors duration-200 cursor-pointer select-none",
+        "inline-flex items-center justify-center gap-2.5 px-6 py-3 min-h-[44px] rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer select-none active:scale-95",
         variantClasses[variant],
         className
       )}
@@ -102,7 +104,7 @@ export default function MagneticButton({
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
-      className="inline-block focus:outline-none"
+      className="inline-block bg-transparent border-0 p-0 text-inherit cursor-pointer"
     >
       {content}
     </button>

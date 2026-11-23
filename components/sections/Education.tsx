@@ -6,7 +6,6 @@ import {
   GraduationCap,
   Award,
   Languages,
-  Sparkles,
   CheckCircle2,
   Calendar,
   Maximize2,
@@ -42,7 +41,7 @@ export default function Education() {
             <button
               onClick={() => setSelectedBadge(null)}
               aria-label="Close certificate lightbox"
-              className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#F4F6FF] transition-colors"
+              className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#F4F6FF] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -72,8 +71,8 @@ export default function Education() {
       {/* Section Header */}
       <div className="mb-16 text-left">
         <ScrollReveal>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14182C] border border-[#A98BFF]/30 text-xs font-semibold text-[#A98BFF] mb-3 font-mono">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151A33] border border-[#7CF2D4]/40 text-xs font-semibold text-[#7CF2D4] mb-3 font-mono">
+            <Award className="w-3.5 h-3.5 text-[#7CF2D4]" />
             <span>CREDENTIALS &amp; RECOGNITION</span>
           </div>
         </ScrollReveal>
@@ -102,7 +101,7 @@ export default function Education() {
           <div className="space-y-5">
             {educationList.map((edu, idx) => (
               <ScrollReveal key={edu.degree} delay={idx * 0.12}>
-                <div className="reading-panel-sm hover:border-[#7CF2D4]/40 transition-colors">
+                <div className="reading-panel-sm hover:border-[#7CF2D4]/50 transition-colors">
                   <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
                     <div>
                       <h4 className="text-lg font-bold font-heading text-[#F4F6FF]">

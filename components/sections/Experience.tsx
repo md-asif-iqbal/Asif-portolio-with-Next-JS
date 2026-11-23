@@ -1,10 +1,36 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Calendar, MapPin, Sparkles, ChevronRight } from "lucide-react";
+import {
+  Calendar,
+  MapPin,
+  Briefcase,
+  Layers,
+  Activity,
+  ShieldCheck,
+  Cpu,
+  Database,
+  Lock,
+  Terminal,
+  TrendingUp,
+  Code2,
+  ChevronRight,
+} from "lucide-react";
 import { RESUME_DATA } from "@/data/resume";
 import { ScrollReveal, HeadingReveal } from "@/components/ui/ScrollReveal";
 import gsap from "gsap";
+
+const HIGHLIGHT_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  Layers,
+  Activity,
+  ShieldCheck,
+  Cpu,
+  Database,
+  Lock,
+  Terminal,
+  TrendingUp,
+  Code2,
+};
 
 export default function Experience() {
   const lineRef = useRef<HTMLDivElement>(null);
@@ -38,8 +64,8 @@ export default function Experience() {
       {/* Section Header */}
       <div className="mb-16 text-left">
         <ScrollReveal>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14182C] border border-[#7CF2D4]/30 text-xs font-semibold text-[#7CF2D4] mb-3 font-mono">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151A33] border border-[#7CF2D4]/40 text-xs font-semibold text-[#7CF2D4] mb-3 font-mono">
+            <Briefcase className="w-3.5 h-3.5 text-[#7CF2D4]" />
             <span>CAREER TRAJECTORY</span>
           </div>
         </ScrollReveal>
@@ -50,17 +76,17 @@ export default function Experience() {
 
         <ScrollReveal delay={0.15}>
           <p className="max-reading-width text-base sm:text-lg text-[#C9CEE0] mt-3 font-sans leading-[1.75]">
-            4+ years delivering production software architectures across 3 high-growth tech companies.
+            3+ years delivering production software architectures across 3 high-growth tech companies.
           </p>
         </ScrollReveal>
       </div>
 
       {/* Vertical Path of Floating Platforms */}
       <div className="relative max-w-4xl mx-auto">
-        {/* Glowing connector line that draws on scroll */}
+        {/* Solid connector line that draws on scroll */}
         <div
           ref={lineRef}
-          className="absolute left-4 md:left-8 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[#7CF2D4] via-[#A98BFF] to-[#7CF2D4] origin-top shadow-[0_0_12px_#7CF2D4]"
+          className="absolute left-4 md:left-8 top-6 bottom-6 w-0.5 bg-[#7CF2D4] origin-top shadow-[0_0_12px_rgba(124,242,212,0.4)]"
           aria-hidden="true"
         />
 
@@ -68,18 +94,18 @@ export default function Experience() {
         <div className="space-y-12 sm:space-y-14">
           {experiences.map((exp, idx) => (
             <div key={exp.company + exp.period} className="relative pl-12 md:pl-20">
-              {/* Glowing Timeline Platform Node */}
+              {/* Timeline Platform Node */}
               <div
-                className="absolute left-4 md:left-8 -translate-x-1/2 top-7 z-20 flex items-center justify-center w-7 h-7 rounded-full bg-[#07080F] border-2 border-[#7CF2D4] shadow-[0_0_12px_#7CF2D4]"
+                className="absolute left-4 md:left-8 -translate-x-1/2 top-7 z-20 flex items-center justify-center w-7 h-7 rounded-full bg-[#07080F] border-2 border-[#7CF2D4] shadow-[0_0_12px_rgba(124,242,212,0.4)]"
                 aria-hidden="true"
               >
                 <span className="w-2 h-2 rounded-full bg-[#7CF2D4] animate-ping" />
-                <span className="absolute w-1.5 h-1.5 rounded-full bg-[#A98BFF]" />
+                <span className="absolute w-2 h-2 rounded-full bg-[#A98BFF]" />
               </div>
 
               {/* Floating Reading Panel */}
               <ScrollReveal delay={idx * 0.15}>
-                <div className="reading-panel hover:border-[#7CF2D4]/40 transition-colors duration-300">
+                <div className="reading-panel hover:border-[#7CF2D4]/50 transition-colors duration-300">
                   {/* Header */}
                   <div className="flex flex-wrap items-start justify-between gap-3 mb-4 pb-4 border-b border-white/10">
                     <div>
@@ -110,14 +136,29 @@ export default function Experience() {
                     </div>
                   </div>
 
-                  {/* Highlights */}
-                  <ul className="space-y-2.5 mb-6 text-sm sm:text-[15px] text-[#C9CEE0] font-sans leading-[1.7]">
-                    {exp.highlights.map((point, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2.5">
-                        <ChevronRight className="w-4 h-4 text-[#7CF2D4] flex-shrink-0 mt-1" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
+                  {/* Strong Role Overview Paragraph */}
+                  {exp.summary && (
+                    <p className="text-sm sm:text-[15px] font-medium text-[#F4F6FF]/95 mb-4 leading-relaxed border-l-2 border-[#7CF2D4] pl-3.5 py-0.5">
+                      {exp.summary}
+                    </p>
+                  )}
+
+                  {/* Highlights with Text-Specific Contextual Icons */}
+                  <ul className="space-y-3 mb-6 text-sm text-[#C9CEE0] font-sans leading-[1.65]">
+                    {exp.highlights.map((item, pIdx) => {
+                      const text = typeof item === "string" ? item : item.text;
+                      const iconKey = typeof item === "string" ? "ChevronRight" : item.icon;
+                      const IconComp = HIGHLIGHT_ICONS[iconKey] || ChevronRight;
+
+                      return (
+                        <li key={pIdx} className="flex items-start gap-3">
+                          <div className="w-6 h-6 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 mt-0.5 text-[#7CF2D4]">
+                            <IconComp className="w-3.5 h-3.5" />
+                          </div>
+                          <span className="flex-1">{text}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
 
                   {/* Tech stack badges */}

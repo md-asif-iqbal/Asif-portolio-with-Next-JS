@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   Wrench,
   Cpu,
-  Sparkles,
   Flame,
 } from "lucide-react";
 import { RESUME_DATA } from "@/data/resume";
@@ -42,13 +41,13 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10"
+      className="relative w-full py-20 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10"
     >
       {/* Section Header */}
-      <div className="mb-14 text-left">
+      <div className="mb-12 lg:mb-14 text-left">
         <ScrollReveal>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14182C] border border-[#A98BFF]/30 text-xs font-semibold text-[#A98BFF] mb-3 font-mono">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#151A33] border border-[#7CF2D4]/40 text-xs font-semibold text-[#7CF2D4] mb-3 font-mono">
+            <Code2 className="w-3.5 h-3.5 text-[#7CF2D4]" />
             <span>TECHNICAL ARSENAL</span>
           </div>
         </ScrollReveal>
@@ -59,15 +58,15 @@ export default function Skills() {
 
         <ScrollReveal delay={0.15}>
           <p className="max-reading-width text-base sm:text-lg text-[#C9CEE0] mt-3 font-sans leading-[1.75]">
-            Battle-tested across 4+ years of building production SaaS, real-time POS systems, and intelligent video proctoring engines.
+            Battle-tested across 3+ years of building production SaaS, real-time POS systems, and intelligent video proctoring engines.
           </p>
         </ScrollReveal>
       </div>
 
-      {/* 2-COLUMN LAYOUT: LEFT = READING ZONE (Categorized Cards), RIGHT = 3D ZONE (Interactive Sphere) */}
+      {/* 2-COLUMN LAYOUT: Desktop has sphere, Mobile has cards only */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* LEFT COLUMN: READING ZONE (6 cols) */}
-        <div className="lg:col-span-6 space-y-6">
+        {/* READING ZONE (Full width on mobile, 6 cols on desktop) */}
+        <div className="w-full lg:col-span-6 space-y-6">
           {/* Filter Pills */}
           <div className="flex items-center flex-wrap gap-2 pb-2">
             {filterOptions.map((opt) => (
@@ -76,8 +75,8 @@ export default function Skills() {
                 onClick={() => setSelectedFilter(opt)}
                 className={`px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-mono font-medium transition-all cursor-pointer ${
                   selectedFilter === opt
-                    ? "bg-[#7CF2D4] text-[#07080F] font-bold shadow-[0_0_15px_rgba(124,242,212,0.3)]"
-                    : "bg-[#14182C] text-[#C9CEE0] border border-white/10 hover:border-white/20 hover:text-[#F4F6FF]"
+                    ? "bg-[#7CF2D4] text-[#07080F] font-bold border-2 border-[#7CF2D4] shadow-[0_0_15px_rgba(124,242,212,0.3)]"
+                    : "bg-[#0E1226] text-[#C9CEE0] border border-white/10 hover:border-white/20 hover:text-[#F4F6FF]"
                 }`}
               >
                 {opt}
@@ -85,15 +84,15 @@ export default function Skills() {
             ))}
           </div>
 
-          {/* Categorized Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Categorized Cards Grid: 1 col on mobile, 2 cols on tablet/desktop */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredCategories.map((cat, catIdx) => {
               const Icon = CATEGORY_ICONS[cat.iconName] || Code2;
 
               return (
                 <ScrollReveal
                   key={cat.name}
-                  delay={catIdx * 0.08}
+                  delay={catIdx * 0.05}
                   className="reading-panel-sm flex flex-col justify-between"
                 >
                   <div>
@@ -121,7 +120,7 @@ export default function Skills() {
                         >
                           <div className="flex items-center gap-1.5 text-[#F4F6FF] font-medium">
                             {skill.hot && (
-                              <Flame className="w-3 h-3 text-[#FF8A5B] flex-shrink-0 animate-pulse" />
+                              <Flame className="w-3 h-3 text-[#FF8A5B] flex-shrink-0" />
                             )}
                             <span>{skill.name}</span>
                           </div>
@@ -129,10 +128,8 @@ export default function Skills() {
                             <span
                               className={`text-[9.5px] font-mono px-1.5 py-0.5 rounded border ${
                                 skill.level === "Expert"
-                                  ? "text-[#7CF2D4] border-[#7CF2D4]/30 bg-[#7CF2D4]/5"
-                                  : skill.level === "Advanced"
-                                  ? "text-[#A98BFF] border-[#A98BFF]/30 bg-[#A98BFF]/5"
-                                  : "text-[#C9CEE0] border-white/10 bg-white/5"
+                                  ? "text-[#7CF2D4] border-[#7CF2D4]/40 bg-[#7CF2D4]/10"
+                                  : "text-[#A98BFF] border-[#A98BFF]/40 bg-[#A98BFF]/10"
                               }`}
                             >
                               {skill.level}
@@ -148,8 +145,8 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: 3D ZONE (6 cols) */}
-        <div className="lg:col-span-6 sticky top-28">
+        {/* RIGHT COLUMN: 3D ZONE (6 cols, Desktop only >= 1024px untouched) */}
+        <div className="hidden lg:block lg:col-span-6 sticky top-28">
           <ScrollReveal delay={0.2} className="reading-panel relative overflow-hidden">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2 text-xs font-mono text-[#7CF2D4]">

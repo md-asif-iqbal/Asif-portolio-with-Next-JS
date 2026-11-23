@@ -77,11 +77,9 @@ export default function CustomCursor() {
         animate={{
           scale: isVisible ? (isHovered ? 1.8 : 1) : 0,
           opacity: isVisible ? (isHovered ? 0.9 : 0.6) : 0,
-          borderColor: isHovered ? "#7CF2D4" : "#A98BFF",
-          backgroundColor: isHovered ? "rgba(124, 242, 212, 0.08)" : "transparent",
         }}
         transition={{ duration: 0.18, ease: "easeOut" }}
-        className="w-8 h-8 rounded-full border border-[#A98BFF] shadow-[0_0_15px_rgba(169,139,255,0.4)]"
+        className="w-8 h-8 rounded-full border border-[var(--accent,#7CF2D4)] shadow-[0_0_12px_var(--accent,#7CF2D4)]"
       />
 
       {/* Central Glowing Dot */}
@@ -97,7 +95,7 @@ export default function CustomCursor() {
           opacity: isVisible ? 1 : 0,
         }}
         transition={{ duration: 0.1 }}
-        className="w-2 h-2 rounded-full bg-[#7CF2D4] shadow-[0_0_10px_#7CF2D4]"
+        className="w-2 h-2 rounded-full bg-[var(--accent,#7CF2D4)] shadow-[0_0_8px_var(--accent,#7CF2D4)]"
       />
     </div>
   );

@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Sparkles, Code2, Server, Database, Shield, Cpu, Layout, Layers } from "lucide-react";
+import { Code2, Server, Database, Shield, Cpu, Layout, Layers, FileCode2 } from "lucide-react";
 
 const MARQUEE_ITEMS = [
   { name: "Next.js 15 App Router", icon: Layout },
   { name: "React 19 & Fiber", icon: Code2 },
-  { name: "TypeScript Strict", icon: Sparkles },
+  { name: "TypeScript Strict", icon: FileCode2 },
   { name: "Node.js & Nest.js", icon: Server },
   { name: "Google Gemini AI", icon: Cpu },
   { name: "MongoDB & Redis Cache", icon: Database },
@@ -53,11 +53,8 @@ export default function TechMarquee() {
   return (
     <div
       aria-hidden="true"
-      className="w-full py-6 overflow-hidden border-y border-white/10 bg-[#0E1226]/40 backdrop-blur-md relative select-none"
+      className="w-full py-6 overflow-hidden border-y border-white/10 bg-[#101528]/40 backdrop-blur-md relative select-none"
     >
-      <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#07080F] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#07080F] to-transparent z-10 pointer-events-none" />
-
       <div
         ref={scrollerRef}
         className="flex items-center gap-6 whitespace-nowrap will-change-transform"

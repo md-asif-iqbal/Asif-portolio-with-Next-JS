@@ -23,6 +23,8 @@
 # misc
 .DS_Store
 *.pem
+/public/screenshot-*.png
+/public/verified-*.png
 
 # debug
 npm-debug.log*

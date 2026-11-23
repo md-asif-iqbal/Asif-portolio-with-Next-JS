@@ -39,7 +39,7 @@ export function ScrollReveal({
         { opacity: 0 },
         {
           opacity: 1,
-          duration: 0.8,
+          duration: 0.6,
           delay,
           scrollTrigger: {
             trigger: el,
@@ -53,29 +53,23 @@ export function ScrollReveal({
 
     const targets = el.children.length > 0 ? Array.from(el.children) : [el];
 
-    // GSAP ScrollTrigger bottom-up rise
+    // GSAP ScrollTrigger opacity + transform only, no filter blur
     gsap.fromTo(
       targets,
       {
         opacity: 0,
-        y: 80,
-        rotateX: -12,
-        scale: 0.96,
-        filter: "blur(8px)",
-        transformPerspective: 1200,
-        transformOrigin: "50% 100%",
+        y: 40,
+        scale: 0.98,
       },
       {
         opacity: 1,
         y: 0,
-        rotateX: 0,
         scale: 1,
-        filter: "blur(0px)",
-        duration: 1,
-        ease: "power3.out",
+        duration: 0.8,
+        ease: "power2.out",
         stagger,
         delay,
-        clearProps: "transform,filter",
+        clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: el,
           start: triggerHook,
@@ -94,8 +88,7 @@ export function ScrollReveal({
   return (
     <Component
       ref={containerRef}
-      className={`perspective-container ${className}`}
-      style={{ transformStyle: "preserve-3d" }}
+      className={`will-change-transform ${className}`}
     >
       {children}
     </Component>
@@ -133,12 +126,11 @@ export function HeadingReveal({
 
     gsap.fromTo(
       text,
-      { y: "115%", opacity: 0, rotateX: -15 },
+      { y: "115%", opacity: 0 },
       {
         y: "0%",
         opacity: 1,
-        rotateX: 0,
-        duration: 1.1,
+        duration: 0.9,
         ease: "power3.out",
         delay,
         scrollTrigger: {
@@ -152,7 +144,7 @@ export function HeadingReveal({
 
   return (
     <div ref={maskRef} className="overflow-hidden inline-block leading-tight">
-      <Tag ref={textRef} className={`${className} transform-gpu`}>
+      <Tag ref={textRef} className={`${className} transform-gpu will-change-transform`}>
         {children}
       </Tag>
     </div>
@@ -160,7 +152,7 @@ export function HeadingReveal({
 }
 
 /**
- * Images: clip-path reveal from bottom (inset(100% 0 0 0) to inset(0)) with inner scale 1.2 to 1
+ * Images: clip-path reveal from bottom with inner scale 1.1 to 1
  */
 export function ImageReveal({
   children,
@@ -192,7 +184,7 @@ export function ImageReveal({
       {
         clipPath: "inset(0% 0% 0% 0%)",
         opacity: 1,
-        duration: 1.2,
+        duration: 1.1,
         ease: "power3.out",
         delay,
         scrollTrigger: {
@@ -205,10 +197,10 @@ export function ImageReveal({
 
     gsap.fromTo(
       inner,
-      { scale: 1.2 },
+      { scale: 1.1 },
       {
         scale: 1,
-        duration: 1.4,
+        duration: 1.2,
         ease: "power3.out",
         delay,
         scrollTrigger: {
@@ -221,7 +213,7 @@ export function ImageReveal({
   }, [delay]);
 
   return (
-    <div ref={containerRef} className={`overflow-hidden relative ${className}`}>
+    <div ref={containerRef} className={`overflow-hidden relative will-change-transform ${className}`}>
       <div ref={innerRef} className="w-full h-full">
         {children}
       </div>

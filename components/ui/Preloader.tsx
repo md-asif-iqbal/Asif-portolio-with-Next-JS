@@ -44,7 +44,7 @@ export default function Preloader() {
         {/* Particle / Orb Assembly Visual */}
         <div className="relative w-28 h-28 mb-8 flex items-center justify-center">
           <div className="absolute inset-0 rounded-full border border-[#7CF2D4]/20 animate-ping opacity-40" />
-          <div className="absolute inset-2 rounded-full border border-dashed border-[#A98BFF]/40 animate-spin [animation-duration:12s]" />
+          <div className="absolute inset-2 rounded-full border border-dashed border-[#7CF2D4]/40 animate-spin [animation-duration:12s]" />
           <div className="absolute inset-5 rounded-full border border-[#7CF2D4]/50 animate-spin [animation-duration:6s] [animation-direction:reverse]" />
           <div className="w-4 h-4 rounded-full bg-[#7CF2D4] shadow-[0_0_20px_#7CF2D4]" />
         </div>
@@ -55,14 +55,14 @@ export default function Preloader() {
           <span className="text-sm font-mono text-[#7CF2D4] ml-1">%</span>
         </div>
 
-        <div className="text-xs font-mono tracking-[0.25em] uppercase text-[#C9CEE0]/70">
+        <div className="text-xs font-mono tracking-[0.25em] uppercase text-[#D5DAEA]/70">
           INITIALIZING ZERO-G PROTOCOL
         </div>
 
         {/* Progress line */}
         <div className="w-48 h-1 bg-white/10 rounded-full mt-4 overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[#7CF2D4] to-[#A98BFF] transition-all duration-75"
+            className="h-full bg-[#7CF2D4] transition-all duration-75"
             style={{ width: `${percent}%` }}
           />
         </div>

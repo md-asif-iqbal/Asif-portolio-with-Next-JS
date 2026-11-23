@@ -9,13 +9,13 @@ interface FloatingDebrisProps {
   isReducedMotion?: boolean;
   pointer: { x: number; y: number };
   scrollProgress: number;
+  accent?: string;
 }
 
 interface DebrisItem {
   type: "icosahedron" | "torus" | "sphere" | "octahedron";
   basePos: [number, number, number];
   scale: number;
-  color: string;
   wireframe?: boolean;
   speedY: number;
   sineSpeed: number;
@@ -30,6 +30,7 @@ export default function FloatingDebris({
   isReducedMotion = false,
   pointer,
   scrollProgress,
+  accent = "#7CF2D4",
 }: FloatingDebrisProps) {
   const groupRef = useRef<THREE.Group>(null);
   const itemsRef = useRef<(THREE.Group | null)[]>([]);
@@ -37,24 +38,21 @@ export default function FloatingDebris({
   // Position debris strictly along outer flanks (3D zones) and deep background
   const debris = useMemo<DebrisItem[]>(() => {
     const types: DebrisItem["type"][] = ["icosahedron", "torus", "sphere", "octahedron"];
-    const colors = ["#7CF2D4", "#A98BFF", "#FF8A5B", "#F4F6FF"];
     const list: DebrisItem[] = [];
 
     for (let i = 0; i < count; i++) {
       const type = types[i % types.length];
-      const color = colors[i % colors.length];
 
       // Keep x away from the center reading column (-3 to +3)
       const isRight = i % 2 === 0;
       const x = isRight ? 4 + Math.random() * 8 : -4 - Math.random() * 8;
       const y = (Math.random() - 0.5) * 35;
-      const z = -4 - Math.random() * 12;
+      const z = -8 - Math.random() * 12;
 
       list.push({
         type,
         basePos: [x, y, z],
         scale: 0.28 + Math.random() * 0.35,
-        color,
         wireframe: i % 2 === 0,
         speedY: 0.15 + Math.random() * 0.35,
         sineSpeed: 0.3 + Math.random() * 0.7,
@@ -97,7 +95,7 @@ export default function FloatingDebris({
         const dx = (currentX + item.repulsion.x) - pointerWorldX;
         const dy = (currentY + item.repulsion.y) - pointerWorldY;
         const distSq = dx * dx + dy * dy;
-        const repelRadius = 3.2; // approx 1.5 world units in projected scale
+        const repelRadius = 3.2;
 
         if (distSq < repelRadius * repelRadius && distSq > 0.01) {
           const dist = Math.sqrt(distSq);
@@ -150,8 +148,8 @@ export default function FloatingDebris({
             <mesh>
               <icosahedronGeometry args={[1, 0]} />
               <meshStandardMaterial
-                color="#0E1226"
-                emissive={item.color}
+                color="#101528"
+                emissive={accent}
                 emissiveIntensity={0.5}
                 roughness={0.2}
                 metalness={0.8}
@@ -164,8 +162,8 @@ export default function FloatingDebris({
             <mesh>
               <torusGeometry args={[0.85, 0.2, 16, 32]} />
               <meshStandardMaterial
-                color="#0E1226"
-                emissive={item.color}
+                color="#101528"
+                emissive={accent}
                 emissiveIntensity={0.45}
                 roughness={0.3}
                 metalness={0.7}
@@ -177,8 +175,8 @@ export default function FloatingDebris({
             <mesh>
               <sphereGeometry args={[0.8, 24, 24]} />
               <meshPhysicalMaterial
-                color={item.color}
-                emissive={item.color}
+                color={accent}
+                emissive={accent}
                 emissiveIntensity={0.2}
                 roughness={0.15}
                 transmission={0.85}
@@ -192,8 +190,8 @@ export default function FloatingDebris({
             <mesh>
               <octahedronGeometry args={[0.85, 0]} />
               <meshStandardMaterial
-                color="#0E1226"
-                emissive={item.color}
+                color="#101528"
+                emissive={accent}
                 emissiveIntensity={0.45}
                 roughness={0.2}
                 metalness={0.9}

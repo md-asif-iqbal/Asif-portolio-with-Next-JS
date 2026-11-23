@@ -21,13 +21,10 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
+      autoRaf: false,
+      lerp: 0.1,
       smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
+      syncTouch: false,
     });
 
     lenisRef.current = lenis;
@@ -48,9 +45,12 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     return () => {
       gsap.ticker.remove(tickerCb);
       lenis.destroy();
-      (window as unknown as { __lenis?: Lenis }).__lenis = undefined;
+      lenisRef.current = null;
+      if (typeof window !== "undefined") {
+        delete (window as unknown as { __lenis?: Lenis }).__lenis;
+      }
     };
   }, []);
 
-  return <>{children}</>;
+  return <div className="w-full relative overflow-x-clip">{children}</div>;
 }

@@ -77,7 +77,7 @@ export default function TiltCard({
 
   // Dynamic shadow: shrinks and tightens as elevation increases (antigravity lift effect)
   const shadowStyle = elevation > 0
-    ? "0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 25px rgba(124, 242, 212, 0.12)"
+    ? "0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 20px rgba(124, 242, 212, 0.08)"
     : "0 10px 30px -10px rgba(0, 0, 0, 0.5)";
 
   return (
@@ -98,15 +98,21 @@ export default function TiltCard({
       )}
       {...props}
     >
-      {/* Glare effect */}
+      {/* Glare effect - single solid highlight with blur */}
       {glareEffect && !isTouch && (
         <div
-          className="absolute inset-0 pointer-events-none z-20 transition-opacity duration-300 rounded-3xl"
-          style={{
-            background: `radial-gradient(circle at ${glarePosition.x}% ${glarePosition.y}%, rgba(124, 242, 212, ${glarePosition.opacity}), transparent 60%)`,
-          }}
+          className="absolute inset-0 pointer-events-none z-20 overflow-hidden rounded-3xl"
           aria-hidden="true"
-        />
+        >
+          <div
+            className="absolute w-44 h-44 rounded-full bg-white blur-3xl -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 pointer-events-none"
+            style={{
+              left: `${glarePosition.x}%`,
+              top: `${glarePosition.y}%`,
+              opacity: glarePosition.opacity * 0.35,
+            }}
+          />
+        </div>
       )}
 
       {children}

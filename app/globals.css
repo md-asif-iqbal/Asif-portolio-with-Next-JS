@@ -2,15 +2,17 @@
 
 @layer base {
   :root {
-    --space-bg: #07080F;
-    --space-surface: #0E1226;
-    --panel-bg: rgba(10, 12, 24, 0.88);
-    --panel-border: rgba(255, 255, 255, 0.12);
+    --bg: #07080F;
+    --surface: #0E1226;
+    --surface-elevated: #151A33;
+    --border: rgba(255, 255, 255, 0.14);
     --accent-primary: #7CF2D4;
     --accent-secondary: #A98BFF;
     --accent-hot: #FF8A5B;
     --text-primary: #F4F6FF;
     --text-secondary: #C9CEE0;
+    --panel-bg: rgba(14, 18, 38, 0.94);
+    --panel-border: rgba(255, 255, 255, 0.14);
   }
 
   * {
@@ -20,21 +22,21 @@
   }
 
   html {
-    scroll-behavior: smooth;
-    background-color: var(--space-bg);
-    color: var(--text-primary);
+    background-color: #07080F;
+    color: #F4F6FF;
     color-scheme: dark;
+    overflow-x: clip;
   }
 
   body {
-    background-color: var(--space-bg);
-    color: var(--text-secondary);
+    background-color: #07080F;
+    color: #C9CEE0;
     font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 16px;
     line-height: 1.75;
-    overflow-x: hidden;
     position: relative;
     min-height: 100vh;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -48,7 +50,7 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-space-grotesk), sans-serif;
     letter-spacing: -0.02em;
-    color: var(--text-primary);
+    color: #F4F6FF;
     line-height: 1.25;
     font-weight: 700;
   }
@@ -61,11 +63,11 @@
     background: #07080F;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(169, 139, 255, 0.25);
+    background: rgba(124, 242, 212, 0.25);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(124, 242, 212, 0.5);
+    background: rgba(124, 242, 212, 0.6);
   }
 
   /* Focus ring for accessibility */
@@ -81,25 +83,22 @@
 }
 
 /* ==========================================================================
-   A. THE CORE RULE: READING PANELS & TEXT-SAFE ZONES
+   SOLID READING PANELS & TEXT-SAFE ZONES (NO BLUR, FLAT COLORS)
    ========================================================================== */
 .reading-panel {
-  background: rgba(10, 12, 24, 0.88);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(14, 18, 38, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 24px;
   padding: clamp(24px, 4vw, 48px);
   box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7);
 }
 
 .reading-panel-sm {
-  background: rgba(10, 12, 24, 0.88);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(14, 18, 38, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 20px;
   padding: clamp(18px, 2.5vw, 32px);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
 
 /* Text limits for optimal reading comfort */
@@ -116,81 +115,25 @@
   transform-style: preserve-3d;
 }
 
-/* Rotating Gradient Border (Border ONLY - content untouched) */
-@property --border-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes rotateBorderAngle {
-  0% {
-    --border-angle: 0deg;
-  }
-  100% {
-    --border-angle: 360deg;
-  }
-}
-
-.rotating-gradient-border {
+/* Solid Accent Border & Button */
+.solid-accent-border {
   position: relative;
   border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.rotating-gradient-border::before {
-  content: "";
-  position: absolute;
-  inset: -1.5px;
-  border-radius: 25.5px;
-  padding: 1.5px;
-  background: conic-gradient(from var(--border-angle), #7CF2D4, #A98BFF, #FF8A5B, #7CF2D4);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: rotateBorderAngle 6s linear infinite;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.rotating-gradient-button {
+.solid-accent-button {
   position: relative;
   border-radius: 14px;
+  border: 2px solid #7CF2D4;
 }
 
-.rotating-gradient-button::before {
-  content: "";
-  position: absolute;
-  inset: -1.5px;
-  border-radius: 15.5px;
-  padding: 1.5px;
-  background: conic-gradient(from var(--border-angle), #7CF2D4, #A98BFF, #7CF2D4);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: rotateBorderAngle 4s linear infinite;
-  pointer-events: none;
-}
-
-/* Light-streak wipe divider between sections */
-.light-streak {
+/* Section Divider */
+.section-divider {
   position: relative;
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(124, 242, 212, 0.4) 50%, transparent 100%);
-  overflow: visible;
-}
-
-.light-streak::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 250px;
-  height: 6px;
-  background: radial-gradient(circle, rgba(124, 242, 212, 0.35) 0%, transparent 70%);
-  filter: blur(3px);
-  pointer-events: none;
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
 /* Subtle noise overlay */
@@ -255,9 +198,7 @@
   }
   .animate-float-slow,
   .animate-float-slight,
-  .animate-float-delayed,
-  .rotating-gradient-border::before,
-  .rotating-gradient-button::before {
+  .animate-float-delayed {
     animation: none !important;
   }
 }

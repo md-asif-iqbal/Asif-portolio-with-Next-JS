@@ -1,315 +1,340 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  Sparkles,
   CheckCircle2,
   Maximize2,
   ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
+  FolderGit2,
 } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RESUME_DATA, Project } from "@/data/resume";
 import ProjectModal from "./ProjectModal";
-import MagneticButton from "@/components/ui/MagneticButton";
-import { ScrollReveal, HeadingReveal } from "@/components/ui/ScrollReveal";
+import MobileProjects from "./MobileProjects";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+// Dedicated color theme per project derived from project's identity & screenshot
+const PROJECT_THEMES = [
+  {
+    // Bridge to Bangladesh (bridgetobd.org) - Emerald / Mint
+    id: "bridge-to-bd",
+    bg: "#061A14",
+    surface: "#0D261F",
+    accent: "#7CF2D4",
+    border: "rgba(124, 242, 212, 0.35)",
+    glow: "rgba(124, 242, 212, 0.18)",
+    boxShadow: "0 0 45px rgba(124, 242, 212, 0.22)",
+  },
+  {
+    // AI-Based Interview System - Violet / Purple
+    id: "ai-interview",
+    bg: "#120924",
+    surface: "#1D1038",
+    accent: "#A98BFF",
+    border: "rgba(169, 139, 255, 0.35)",
+    glow: "rgba(169, 139, 255, 0.18)",
+    boxShadow: "0 0 45px rgba(169, 139, 255, 0.22)",
+  },
+  {
+    // BD Shoes Storefront - Warm Amber / Obsidian
+    id: "bd-shoes",
+    bg: "#1C0D08",
+    surface: "#2A150D",
+    accent: "#FF8A5B",
+    border: "rgba(255, 138, 91, 0.35)",
+    glow: "rgba(255, 138, 91, 0.18)",
+    boxShadow: "0 0 45px rgba(255, 138, 91, 0.22)",
+  },
+];
 
 export default function Projects() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const pinWrapRef = useRef<HTMLDivElement>(null);
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
-  const touchStartX = useRef(0);
 
   const projects = RESUME_DATA.projects;
   const activeProj = projects[activeIndex];
+  const activeTheme = PROJECT_THEMES[activeIndex] || PROJECT_THEMES[0];
 
+  // GSAP ScrollTrigger Pin for desktop only (>= 1024px)
   useEffect(() => {
-    const checkMob = () => setIsMobile(window.innerWidth < 1024);
-    checkMob();
-    window.addEventListener("resize", checkMob);
-    return () => window.removeEventListener("resize", checkMob);
+    if (window.innerWidth < 1024) return;
+
+    const container = containerRef.current;
+    const pinWrap = pinWrapRef.current;
+    if (!container || !pinWrap) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const st = ScrollTrigger.create({
+      trigger: container,
+      start: "top top",
+      end: "+=200%",
+      pin: pinWrap,
+      scrub: 0.6,
+      anticipatePin: 1,
+      onUpdate: (self) => {
+        const p = self.progress;
+        let idx = 0;
+        if (p > 0.66) idx = 2;
+        else if (p > 0.33) idx = 1;
+        setActiveIndex(idx);
+      },
+    });
+
+    return () => {
+      st.kill();
+    };
   }, []);
 
-  // Arrow keys navigation
+  // Arrow key navigation (desktop)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft") {
-        setActiveIndex((prev) => (prev > 0 ? prev - 1 : projects.length - 1));
+        setActiveIndex((prev) => Math.max(0, prev - 1));
       } else if (e.key === "ArrowRight") {
-        setActiveIndex((prev) => (prev < projects.length - 1 ? prev + 1 : 0));
+        setActiveIndex((prev) => Math.min(projects.length - 1, prev + 1));
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [projects.length]);
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    if (deltaX > 45) {
-      setActiveIndex((prev) => (prev > 0 ? prev - 1 : projects.length - 1));
-    } else if (deltaX < -45) {
-      setActiveIndex((prev) => (prev < projects.length - 1 ? prev + 1 : 0));
-    }
-  };
-
   return (
-    <section
-      id="projects"
-      className="relative w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 overflow-hidden"
-    >
-      {/* Detail Gallery Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+    <>
+      {/* =========================================================================
+          DESKTOP PROJECTS (>= 1024px) - PINNED 3D SHOWCASE UNTOUCHED
+          ========================================================================= */}
+      <section
+        id="projects"
+        ref={containerRef}
+        className="hidden lg:block relative w-full h-[300vh] transition-colors duration-700 ease-out"
+        style={{
+          backgroundColor: activeTheme.bg,
+        }}
+      >
+        {/* Detail Gallery Modal */}
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
 
-      {/* Section Header */}
-      <div className="mb-14 text-left">
-        <ScrollReveal>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14182C] border border-[#7CF2D4]/30 text-xs font-semibold text-[#7CF2D4] mb-3 font-mono">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>SIGNATURE CREATIONS</span>
-          </div>
-        </ScrollReveal>
-
-        <HeadingReveal as="h2" className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#F4F6FF]">
-          Production Software Showcase
-        </HeadingReveal>
-
-        <ScrollReveal delay={0.15}>
-          <p className="max-reading-width text-base sm:text-lg text-[#C9CEE0] mt-3 font-sans leading-[1.75]">
-            Large-scale web platforms engineered for speed, AI intelligence, and seamless real-time interaction.
-          </p>
-        </ScrollReveal>
-      </div>
-
-      {/* 3D COVERFLOW CAROUSEL (Desktop) / SWIPE LIST (Mobile) */}
-      {!isMobile ? (
+        {/* Pinned 100vh Viewport */}
         <div
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          className="relative w-full h-[480px] sm:h-[540px] flex items-center justify-center perspective-container select-none mb-12"
+          ref={pinWrapRef}
+          className="h-screen w-full flex flex-col justify-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden z-20"
         >
-          {projects.map((proj, idx) => {
-            const offset = idx - activeIndex;
-            const isActive = offset === 0;
-            const isLeft = offset === -1 || (activeIndex === 0 && idx === projects.length - 1);
-            const isRight = offset === 1 || (activeIndex === projects.length - 1 && idx === 0);
-
-            let transform = "translateX(0) scale(0.6) opacity(0) pointer-events-none";
-            let zIndex = 10;
-            let opacity = 0;
-
-            if (isActive) {
-              transform = "translateX(0) scale(1) rotateY(0deg)";
-              zIndex = 30;
-              opacity = 1;
-            } else if (isLeft) {
-              transform = "translateX(-62%) scale(0.84) rotateY(34deg)";
-              zIndex = 20;
-              opacity = 0.65;
-            } else if (isRight) {
-              transform = "translateX(62%) scale(0.84) rotateY(-34deg)";
-              zIndex = 20;
-              opacity = 0.65;
-            }
-
-            return (
-              <div
-                key={proj.id}
-                onClick={() => {
-                  if (isActive) setSelectedProject(proj);
-                  else setActiveIndex(idx);
-                }}
-                style={{
-                  transform,
-                  zIndex,
-                  opacity,
-                  transition: "transform 0.65s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.5s ease",
-                  transformStyle: "preserve-3d",
-                }}
-                className="absolute w-[90%] max-w-[720px] rounded-3xl overflow-hidden border border-white/20 bg-[#0E1226]/95 backdrop-blur-xl shadow-2xl cursor-pointer group"
-              >
-                {/* Laptop / Browser Frame Header */}
-                <div className="flex items-center justify-between px-4 py-3 bg-[#14182C] border-b border-white/10">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
-                  </div>
-                  <div className="text-xs font-mono text-[#C9CEE0]/70 truncate max-w-xs bg-black/40 px-3 py-0.5 rounded-full border border-white/5">
-                    {proj.liveUrl.replace("https://", "")}
-                  </div>
-                  <div className="flex items-center gap-1 text-xs font-mono text-[#7CF2D4]">
-                    <Maximize2 className="w-3.5 h-3.5" />
-                    <span>Inspect</span>
-                  </div>
-                </div>
-
-                {/* Screenshot Frame */}
-                <div className="relative aspect-[16/10] w-full bg-[#07080F]">
-                  <Image
-                    src={proj.images[0]}
-                    alt={proj.title}
-                    fill
-                    sizes="720px"
-                    className="object-contain"
-                  />
-                  <div className="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors" />
-
-                  {/* Frame Footer Metrics */}
-                  <div className="absolute bottom-0 inset-x-0 grid grid-cols-3 divide-x divide-white/10 bg-[#07080F]/90 backdrop-blur-md border-t border-white/10 py-2.5 text-center">
-                    {proj.metrics.map((m) => (
-                      <div key={m.label} className="px-2">
-                        <div className="text-xs sm:text-sm font-bold font-heading text-[#7CF2D4]">
-                          {m.value}
-                        </div>
-                        <div className="text-[10px] text-[#C9CEE0]/70 truncate font-mono">
-                          {m.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        /* Mobile Swipe List */
-        <div className="space-y-8 mb-10">
-          {projects.map((proj) => (
+          {/* Section Mini Tag */}
+          <div className="mb-4">
             <div
-              key={proj.id}
-              onClick={() => setSelectedProject(proj)}
-              className="rounded-2xl overflow-hidden border border-white/15 bg-[#0E1226]/90 shadow-xl"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-mono font-semibold transition-colors duration-500"
+              style={{
+                backgroundColor: activeTheme.surface,
+                borderColor: activeTheme.border,
+                color: activeTheme.accent,
+              }}
             >
-              <div className="p-3 bg-[#14182C] flex items-center justify-between text-xs font-mono text-[#7CF2D4]">
-                <span>{proj.title}</span>
-                <Maximize2 className="w-4 h-4" />
-              </div>
-              <div className="relative aspect-[16/10] w-full bg-[#07080F]">
-                <Image
-                  src={proj.images[0]}
-                  alt={proj.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 400px"
-                  className="object-contain"
-                />
+              <FolderGit2 className="w-3.5 h-3.5" style={{ color: activeTheme.accent }} />
+              <span>PINNED SHOWCASE // 0{activeIndex + 1} OF 03</span>
+            </div>
+          </div>
+
+          {/* 2-Column Grid: Left Reading Zone, Right Single 3D Device View */}
+          <div className="grid grid-cols-12 gap-12 items-center">
+            {/* READING ZONE (5 cols) */}
+            <div className="col-span-5 z-20">
+              <div
+                className="reading-panel relative transition-colors duration-500"
+                style={{
+                  borderColor: activeTheme.border,
+                }}
+              >
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeProj.id}
+                    initial={{ opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -15 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-4"
+                  >
+                    {/* Rotating Big Index Number */}
+                    <div className="flex items-center justify-between pb-2 border-b border-white/10">
+                      <div className="text-4xl font-extrabold font-heading text-[#F4F6FF]">
+                        0{activeIndex + 1}
+                        <span className="text-sm font-mono text-[#C9CEE0] ml-2">/ 03</span>
+                      </div>
+                      <span
+                        className="text-xs font-mono px-2.5 py-1 rounded border transition-colors duration-500"
+                        style={{
+                          backgroundColor: activeTheme.surface,
+                          borderColor: activeTheme.border,
+                          color: activeTheme.accent,
+                        }}
+                      >
+                        {activeProj.category}
+                      </span>
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="text-3xl font-extrabold font-heading text-[#F4F6FF] leading-snug">
+                      {activeProj.title}
+                    </h3>
+
+                    {/* Subtitle */}
+                    <p className="text-xs font-mono text-[#AAB3CF]">
+                      {activeProj.subtitle}
+                    </p>
+
+                    {/* Description */}
+                    <p className="text-[15px] text-[#C9CEE0] leading-[1.7] font-sans">
+                      {activeProj.description}
+                    </p>
+
+                    {/* 3 Feature Bullets */}
+                    <div className="space-y-2 pt-1">
+                      {activeProj.features.slice(0, 3).map((feat, fIdx) => (
+                        <div key={fIdx} className="flex items-start gap-2.5 text-sm text-[#F4F6FF]">
+                          <CheckCircle2
+                            className="w-4 h-4 flex-shrink-0 mt-0.5 transition-colors duration-500"
+                            style={{ color: activeTheme.accent }}
+                          />
+                          <span className="leading-snug">{feat}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Tech Tags */}
+                    <div className="flex flex-wrap gap-2 pt-2">
+                      {activeProj.tags.slice(0, 5).map((t) => (
+                        <span
+                          key={t}
+                          className="text-xs font-mono px-2.5 py-1 rounded-lg bg-[#07080F]/60 border border-white/10 text-[#F4F6FF]"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Solid Action Buttons with active accent */}
+                    <div className="pt-3 flex flex-wrap items-center gap-3">
+                      <button
+                        onClick={() => setSelectedProject(activeProj)}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl text-xs font-bold text-[#07080F] transition-all hover:-translate-y-0.5 cursor-pointer shadow-md"
+                        style={{
+                          backgroundColor: activeTheme.accent,
+                          border: `2px solid ${activeTheme.accent}`,
+                        }}
+                      >
+                        <Maximize2 className="w-4 h-4" />
+                        <span>View Project</span>
+                      </button>
+
+                      <a
+                        href={activeProj.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl text-xs font-semibold text-[#F4F6FF] bg-transparent border-2 border-[#F4F6FF] hover:bg-[#F4F6FF] hover:text-[#07080F] transition-all hover:-translate-y-0.5"
+                      >
+                        <span>Case study</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
-          ))}
-        </div>
-      )}
 
-      {/* Carousel Navigation Controls (Desktop) */}
-      {!isMobile && (
-        <div className="flex items-center justify-center gap-4 mb-8">
-          <button
-            onClick={() => setActiveIndex((prev) => (prev > 0 ? prev - 1 : projects.length - 1))}
-            aria-label="Previous project"
-            className="p-3 rounded-xl bg-[#14182C] border border-white/15 text-[#F4F6FF] hover:border-[#7CF2D4] hover:text-[#7CF2D4] transition-all cursor-pointer focus:outline-none"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
+            {/* 3D ZONE: Exactly 1 Active Project Device Mockup */}
+            <div className="col-span-7 h-[560px] relative flex items-center justify-center">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeProj.id}
+                  initial={{ opacity: 0, scale: 0.92, y: 18 }}
+                  animate={{ opacity: 1, scale: 1.0, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, y: -18 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={() => setSelectedProject(activeProj)}
+                  className="w-full max-w-[620px] aspect-[16/10] rounded-2xl p-3.5 cursor-pointer will-change-transform transition-all"
+                  style={{
+                    backgroundColor: activeTheme.surface,
+                    border: `2px solid ${activeTheme.accent}`,
+                    boxShadow: activeTheme.boxShadow,
+                  }}
+                >
+                  {/* Laptop Screen Bezel */}
+                  <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#07080F] border border-white/10">
+                    {/* Browser Header Bar */}
+                    <div className="flex items-center justify-between px-3.5 py-2 bg-[#0A0F1C] border-b border-white/10 text-[10px] text-[#C9CEE0]">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                        <span className="ml-2 font-mono text-[10px] text-[#C9CEE0]/80">
+                          {activeProj.liveUrl}
+                        </span>
+                      </div>
+                      <div className="font-mono font-bold" style={{ color: activeTheme.accent }}>
+                        0{activeIndex + 1} / 03
+                      </div>
+                    </div>
 
-          <div className="flex items-center gap-2">
-            {projects.map((_, idx) => (
+                    {/* Single Crisp Screenshot View */}
+                    <div className="relative w-full h-[calc(100%-30px)]">
+                      <Image
+                        src={activeProj.images[0]}
+                        alt={activeProj.title}
+                        fill
+                        sizes="640px"
+                        className="object-contain"
+                        priority
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Vertical Progress Rail with 3 Clickable Dots */}
+          <div className="absolute right-6 top-1/2 -translate-y-1/2 flex flex-col items-center gap-4 z-30">
+            {projects.map((_, dotIdx) => (
               <button
-                key={idx}
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`transition-all duration-300 rounded-full ${
-                  activeIndex === idx
-                    ? "w-8 h-2.5 bg-[#7CF2D4] shadow-[0_0_10px_#7CF2D4]"
-                    : "w-2.5 h-2.5 bg-white/20 hover:bg-white/40"
-                }`}
-              />
+                key={dotIdx}
+                onClick={() => setActiveIndex(dotIdx)}
+                aria-label={`Go to project 0${dotIdx + 1}`}
+                className="p-1 cursor-pointer focus:outline-none"
+              >
+                <div
+                  className="transition-all duration-300 rounded-full"
+                  style={{
+                    width: activeIndex === dotIdx ? "12px" : "10px",
+                    height: activeIndex === dotIdx ? "32px" : "10px",
+                    backgroundColor: activeIndex === dotIdx ? activeTheme.accent : "rgba(255, 255, 255, 0.25)",
+                    boxShadow: activeIndex === dotIdx ? `0 0 12px ${activeTheme.accent}` : "none",
+                  }}
+                />
+              </button>
             ))}
           </div>
-
-          <button
-            onClick={() => setActiveIndex((prev) => (prev < projects.length - 1 ? prev + 1 : 0))}
-            aria-label="Next project"
-            className="p-3 rounded-xl bg-[#14182C] border border-white/15 text-[#F4F6FF] hover:border-[#7CF2D4] hover:text-[#7CF2D4] transition-all cursor-pointer focus:outline-none"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
         </div>
-      )}
+      </section>
 
-      {/* ACTIVE PROJECT READING PANEL */}
-      <ScrollReveal className="reading-panel max-w-4xl mx-auto space-y-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <div className="text-xs font-mono uppercase text-[#7CF2D4] mb-1">
-              {activeProj.category}
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-[#F4F6FF]">
-              {activeProj.title}
-            </h3>
-            <p className="text-sm font-mono text-[#A98BFF] mt-0.5">
-              {activeProj.subtitle}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <MagneticButton
-              variant="primary"
-              onClick={() => setSelectedProject(activeProj)}
-              ariaLabel="View Details"
-            >
-              <Maximize2 className="w-4 h-4 text-[#07080F]" />
-              <span>View Details &amp; Gallery</span>
-            </MagneticButton>
-
-            <MagneticButton
-              variant="secondary"
-              href={activeProj.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              ariaLabel="Live Preview"
-            >
-              <span>Live Preview</span>
-              <ArrowUpRight className="w-4 h-4 text-[#7CF2D4]" />
-            </MagneticButton>
-          </div>
-        </div>
-
-        <p className="max-reading-width text-base sm:text-lg text-[#C9CEE0] leading-[1.75] font-sans">
-          {activeProj.description}
-        </p>
-
-        {/* 4 Feature Highlights */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-          {activeProj.features.slice(0, 4).map((feat, fIdx) => (
-            <div
-              key={fIdx}
-              className="flex items-start gap-2.5 p-3 rounded-xl bg-white/5 border border-white/5 text-xs sm:text-sm text-[#F4F6FF]"
-            >
-              <CheckCircle2 className="w-4 h-4 text-[#7CF2D4] flex-shrink-0 mt-0.5" />
-              <span>{feat}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Tech tags */}
-        <div className="flex flex-wrap gap-2 pt-3 border-t border-white/10">
-          {activeProj.tags.map((t) => (
-            <span
-              key={t}
-              className="text-xs font-mono px-3 py-1.5 rounded-lg bg-[#14182C] border border-white/10 text-[#F4F6FF]"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </ScrollReveal>
-    </section>
+      {/* =========================================================================
+          MOBILE & TABLET PROJECTS (< 1024px) - IMAGE FIRST VERTICAL STACK
+          ========================================================================= */}
+      <div className="lg:hidden">
+        <MobileProjects />
+      </div>
+    </>
   );
 }
