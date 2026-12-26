@@ -27,7 +27,7 @@ export const TECH_CARDS: TechCardData[] = [
     back: {
       name: "Next.js",
       tag: "NEXT",
-      role: "SSR, App Router & Server Actions",
+      role: "SSR & Server Actions",
       terminalCommand: "npx create-next-app@latest",
       usedInProjects: ["Bridge to Bangladesh Diaspora Platform", "AI Interview Proctoring System"],
       accent: "#7CF2D4",
@@ -59,7 +59,7 @@ export const TECH_CARDS: TechCardData[] = [
       tag: "MDB",
       role: "Compound Indexing & Aggregations",
       terminalCommand: "db.orders.createIndex({ createdAt: 1 })",
-      usedInProjects: ["BulipeTech ERP (30% faster queries)", "Bridge to Bangladesh", "BD Shoes"],
+      usedInProjects: ["BulipeTech Enterprise System", "Bridge to Bangladesh", "BD Shoes"],
       accent: "#7CF2D4",
     },
     back: {
@@ -97,7 +97,7 @@ export const TECH_CARDS: TechCardData[] = [
       tag: "NEST",
       role: "Modular Architecture & RBAC Guards",
       terminalCommand: "nest g resource users",
-      usedInProjects: ["Enterprise POS / ERP Backend", "Granular Role-Based Security Services"],
+      usedInProjects: ["Enterprise POS / ERP Backend", "Granular RBAC Services"],
       accent: "#A98BFF",
     },
     back: {

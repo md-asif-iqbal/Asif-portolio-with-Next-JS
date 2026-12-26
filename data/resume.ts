@@ -111,12 +111,12 @@ export const RESUME_DATA = {
 
   aboutTags: [
     "Production MERN",
-    "Next.js App Router",
+    "Next.js",
     "TypeScript Strict",
     "Nest.js",
     "Google Gemini AI",
     "MongoDB Optimization",
-    "Granular RBAC",
+    "RBAC",
     "CI/CD",
     "Agile/Scrum",
   ],
@@ -157,7 +157,7 @@ export const RESUME_DATA = {
       name: "Languages",
       iconName: "Code2",
       skills: [
-        { name: "JavaScript (ES6+)", level: "Expert", hot: true },
+        { name: "JavaScript", level: "Expert", hot: true },
         { name: "TypeScript", level: "Expert", hot: true },
         { name: "Python", level: "Proficient" },
         { name: "C++", level: "Proficient" },
@@ -170,7 +170,7 @@ export const RESUME_DATA = {
       iconName: "Layout",
       skills: [
         { name: "React.js", level: "Expert", hot: true },
-        { name: "Next.js (App Router, SSR)", level: "Expert", hot: true },
+        { name: "Next.js (SSR)", level: "Expert", hot: true },
         { name: "Tailwind CSS", level: "Expert" },
         { name: "Shadcn UI", level: "Advanced" },
         { name: "Bootstrap & MUI", level: "Advanced" },
@@ -209,7 +209,7 @@ export const RESUME_DATA = {
         { name: "JWT", level: "Expert" },
         { name: "OAuth 2.0 & Google Auth", level: "Expert" },
         { name: "Firebase Auth", level: "Advanced" },
-        { name: "Role-Based Access Control (RBAC)", level: "Expert", hot: true },
+        { name: "RBAC", level: "Expert", hot: true },
         { name: "OWASP Security Practices", level: "Advanced" },
       ],
     },
@@ -257,45 +257,45 @@ export const RESUME_DATA = {
       period: "May 2026 – Present",
       current: true,
       summary:
-        "Engineered production web applications, community networks, and ERP workflows across Bridge to Bangladesh, SAMS 360, and OMS v2.",
+        "Own end-to-end full-stack delivery across enterprise platforms (OMS v2 ERP, Samspay / SAMS 360 University Portal, and Bridge to Bangladesh).",
       highlights: [
         {
-          text: "Architected scalable frontend and dynamic directory modules for Bridge to Bangladesh (bridgetobd.org), connecting 5,000+ diaspora members.",
+          text: "Own end-to-end full-stack delivery across OMS v2 ERP, Samspay / SAMS 360 University Portal, and Bridge to Bangladesh, turning business requirements into production modules.",
           icon: "Layers",
         },
         {
-          text: "Delivered full-stack features, inventory/order tracking modules, and REST APIs across SAMS 360 and OMS v2 while resolving 40+ production bug fixes.",
+          text: "Architect and maintain accounting, invoice, subscription billing, HR/payroll, and CRM workflows in OMS v2 with strict API payload validation and RBAC security.",
           icon: "Activity",
         },
         {
-          text: "Built dynamic, responsive user interfaces, real-time notification feeds, and sub-second SSR hydration using Next.js 15, React 19, and Tailwind CSS.",
+          text: "Develop frontend modules and security UX for Samspay / SAMS 360, including two-factor authentication flows, audit log filtering, and agent verification.",
           icon: "ShieldCheck",
         },
         {
-          text: "Collaborated with cross-functional engineering teams to integrate scalable microservices, ensuring high-performance and accessible experiences.",
+          text: "Collaborate across product, QA, and backend teams in Agile sprints to standardize API contracts, offline-resilient state sync, and cross-device performance.",
           icon: "Cpu",
         },
       ],
-      technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Node.js", "REST APIs", "WebSocket"],
+      technologies: ["Next.js", "React 19", "Nest.js", "TypeORM", "PostgreSQL", "Zustand", "Redux Toolkit", "Socket.io"],
     },
     {
       company: "Naasmind",
-      role: "Software Engineer",
+      role: "Software Engineer (Contract)",
       location: "Dhaka, Bangladesh",
       period: "Nov 2025 – Apr 2026",
       summary:
-        "Spearheaded full-stack engineering of AI recruitment engines and multi-branch enterprise POS & ERP platforms.",
+        "Delivered production AI SaaS and multi-tenant enterprise POS/ERP platforms on contract from architecture through deployment.",
       highlights: [
         {
-          text: "Shipped automated AI interview platform with Google Gemini AI for contextual resume analysis, dynamic question generation, and WebRTC video proctoring.",
+          text: "Owned end-to-end contract delivery from system architecture and database modeling to backend API design and frontend workflow integration.",
           icon: "Cpu",
         },
         {
-          text: "Architected multi-tenant POS & ERP suite featuring real-time multi-branch billing, inventory tracking, HR payroll, and automated financial ledgers.",
+          text: "Designed and shipped automated AI candidate-evaluation pipelines integrating LLM services, real-time media proctoring, and structured scoring workflows.",
           icon: "Database",
         },
         {
-          text: "Enforced bank-grade OAuth/JWT with granular RBAC security and automated CI/CD deployment pipelines maintaining 80%+ test coverage.",
+          text: "Engineered multi-tenant business operations modules covering multi-branch billing, inventory control, payroll processing, and RBAC security.",
           icon: "Lock",
         },
       ],
@@ -307,18 +307,18 @@ export const RESUME_DATA = {
       location: "Dhaka, Bangladesh",
       period: "Feb 2023 – Sep 2025",
       summary:
-        "Engineered production-grade enterprise software systems and core database architectures from ground zero.",
+        "Architected and launched three full-stack enterprise web applications from initial design to production deployment.",
       highlights: [
         {
-          text: "Shipped 3 production full-stack web applications from zero to deployment, leading architecture for a real-time multi-branch POS system.",
+          text: "Architected and delivered three full-stack enterprise applications from initial design to production launch, owning scalability, data modeling, and security.",
           icon: "Terminal",
         },
         {
-          text: "Boosted MongoDB query throughput by 30% via compound indexing and caching; reduced initial page load times by 35% through SSR code-splitting.",
+          text: "Engineered core modules for a real-time multi-branch POS platform handling retail transactions, stock reconciliation, and third-party payment integrations.",
           icon: "TrendingUp",
         },
         {
-          text: "Authored modular React component design systems cutting feature turnaround by 25%; mentored 2 junior developers on code quality and clean architecture.",
+          text: "Improved application responsiveness and query efficiency via indexing, caching, and code-splitting while mentoring two junior developers.",
           icon: "Code2",
         },
       ],
@@ -336,16 +336,18 @@ export const RESUME_DATA = {
       description:
         "Comprehensive community platform connecting the global Bangladeshi diaspora with local development initiatives, impact projects, and professional networks.",
       fullDescription:
-        "Bridge to Bangladesh (bridgetobd.org) connects thousands of expatriates and global professionals with grassroots development projects, knowledge exchange circles, and philanthropic channels across Bangladesh. Engineered with Next.js App Router and Tailwind CSS, the platform delivers instant navigation, dynamic member directories, real-time activity feeds, and bank-grade authentication flows while ensuring pristine mobile responsiveness across diverse bandwidth conditions.",
+        "Bridge to Bangladesh (bridgetobd.org) connects expatriates and global professionals with grassroots development projects, knowledge exchange circles, and philanthropic channels across Bangladesh. Engineered with Next.js and Tailwind CSS, the platform delivers instant navigation, dynamic member directories, real-time activity feeds, and secure authentication flows while ensuring pristine mobile responsiveness across diverse bandwidth conditions.",
       liveUrl: "https://bridgetobd.org/",
       isCommercial: true,
       accentColor: "#7CF2D4",
       tags: ["Next.js", "React.js", "Tailwind CSS", "TypeScript", "REST APIs", "Dynamic Directory"],
       features: [
-        "Engineered scalable frontend architecture connecting thousands of global diaspora members.",
+        "Engineered scalable frontend architecture connecting global diaspora members with local initiatives.",
         "Implemented secure authentication flows, dynamic member directories, and interactive community circles.",
         "Built real-time notification drops and interactive dashboards for community organizers.",
         "Optimized media delivery, Web Vital metrics, and cross-browser accessibility.",
+        "Added RBAC permission controls for community moderators, organizers, and verified members.",
+        "Integrated multi-criteria member search and profile filtering across low-bandwidth mobile devices.",
       ],
       metrics: [
         { label: "Community Reach", value: "Thousands" },
@@ -374,7 +376,9 @@ export const RESUME_DATA = {
         "Gemini-powered contextual resume parsing, intelligent question generation, and live answer scoring.",
         "Secure WebRTC video interviews with face detection, tab-switch monitoring, and full-screen enforcement.",
         "Intelligent resume-to-job matching engine with weighted multi-skill gap analysis.",
-        "Dual role-based dashboards for Recruiters (job posting, evaluation) and Candidates (practice & testing).",
+        "Dual RBAC dashboards for Recruiters (job posting, evaluation) and Candidates (practice & testing).",
+        "Automated evaluation scorecards, interview transcripts, and structured feedback reports saved to MongoDB.",
+        "Time-boxed assessment workflows with real-time session state recovery and audio/video device checks.",
       ],
       metrics: [
         { label: "Evaluation Time", value: "-75%" },
@@ -388,22 +392,24 @@ export const RESUME_DATA = {
     {
       id: "bd-shoes",
       slug: "bd-shoes",
-      title: "BD Shoes — Footwear E-Commerce",
+      title: "BD Shoes - Footwear E-Commerce",
       subtitle: "High-Performance Next.js 16 Storefront",
       category: "Modern E-Commerce Storefront",
       description:
         "High-performance modern e-commerce footwear platform featuring real-time inventory tracking, multi-facet filtering, instant search, and fluid checkout flows.",
       fullDescription:
-        "BD Shoes (bdshoe.com) is a high-speed e-commerce solution engineered with Next.js 16, React 19, and Tailwind CSS. Built to handle heavy mobile shopping traffic with near-zero latency, it incorporates Zustand for lightweight state management across cart, wishlist, and checkout flows. Features dynamic product filtering, instant search, animated product sliders, real-time stock indicators, and SEO-optimized product schemas.",
+        "BD Shoes (bdshoe.com) is a decoupled e-commerce storefront combining a high-speed Next.js frontend with a Python / Django REST Framework backend. Built for heavy mobile shopping traffic, it uses Zustand and TanStack Query across cart, wishlist, promo voucher, and checkout flows, along with multi-facet filtering, predictive search, a multi-branch physical outlet stock locator, and SEO-ready JSON-LD schemas.",
       liveUrl: "https://bdshoe.com",
       isCommercial: true,
       accentColor: "#FF8A5B",
-      tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Zustand", "TanStack Query", "REST APIs"],
+      tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zustand", "TanStack Query", "Django REST"],
       features: [
-        "High-performance storefront with instant category filtering, price sliders, and predictive search.",
-        "Seamless shopping cart, wishlist, and multi-step checkout engineered with Zustand.",
-        "Mobile-first touch sliders, real-time stock availability badges, and customer review submission.",
-        "Rich JSON-LD product schema metadata for maximum search engine indexation.",
+        "Decoupled Next.js storefront integrated with a Python / Django REST Framework backend.",
+        "Instant category filtering by size, color, gender, and price alongside predictive product search.",
+        "Persistent shopping cart, wishlist, promo voucher validation, and multi-step checkout with Zustand.",
+        "Geolocation-assisted physical outlet locator and multi-branch stock availability checker.",
+        "Mobile-first touch sliders, sticky mobile navigation, and verified customer review submissions.",
+        "Rich JSON-LD product schema metadata and TanStack Query caching for fast repeat browsing.",
       ],
       metrics: [
         { label: "Conversion Rate", value: "+28%" },
@@ -426,7 +432,7 @@ export const RESUME_DATA = {
       details: "Comprehensive coursework in Data Structures, Algorithms, Software Architecture, Database Systems, Web Engineering, and Agile Methodologies.",
     },
     {
-      degree: "Higher Secondary Certificate (HSC) — Science",
+      degree: "Higher Secondary Certificate (HSC) - Science",
       institution: "Adhyapak Abdul Majid College",
       location: "Cumilla, Bangladesh",
       period: "2016 – 2018",
@@ -437,21 +443,21 @@ export const RESUME_DATA = {
 
   achievements: [
     {
-      title: "1st Runner-up — UIU CSE Project Show Competition",
+      title: "1st Runner-up - UIU CSE Project Show Competition",
       organization: "United International University",
       year: "2023",
       description: "Awarded 1st Runner-up among university engineering teams for designing and pitching an innovative, high-impact software system.",
       badgeImage: "/achievements/cse-project-show.webp",
     },
     {
-      title: "HackerRank — JavaScript (Intermediate)",
+      title: "HackerRank - JavaScript (Intermediate)",
       organization: "HackerRank",
       year: "Certified",
-      description: "Demonstrated mastery in advanced JavaScript ES6+ features, closures, event loop, prototype inheritance, and async programming.",
+      description: "Demonstrated mastery in advanced JavaScript features, closures, event loop, prototype inheritance, and async programming.",
       badgeImage: "/achievements/hackerrank-javascript.webp",
     },
     {
-      title: "HackerRank — Problem Solving (Basic)",
+      title: "HackerRank - Problem Solving (Basic)",
       organization: "HackerRank",
       year: "Certified",
       description: "Validated algorithmic reasoning, data structures, and computational problem-solving efficiency.",
