@@ -168,11 +168,11 @@
             font-size: 9.3pt;
         }
 
-        /* ——— Skills Table ——— */
-        .sk-tbl { width: 100%; border-collapse: collapse; }
-        .sk-tbl td { padding: 1.2px 0; font-size: 9.3pt; vertical-align: top; line-height: 1.38; }
-        .sk-tbl .lb { font-weight: 700; color: #1a1a1a; width: 138px; white-space: nowrap; padding-right: 6px; }
-        .sk-tbl .vl { color: #383838; }
+        /* ——— ATS-Safe Skills List ——— */
+        .sk-list { list-style: none; padding: 0; margin: 0; }
+        .sk-row { display: flex; align-items: baseline; padding: 1.4px 0; font-size: 9.2pt; line-height: 1.38; }
+        .sk-row .lb { font-weight: 700; color: #1a1a1a; width: 138px; flex-shrink: 0; padding-right: 6px; white-space: nowrap; }
+        .sk-row .vl { color: #383838; }
 
         /* ——— Experience ——— */
         .xp { margin-bottom: 6px; }
@@ -286,9 +286,9 @@
     <!-- TECHNICAL SKILLS -->
     <section class="sec">
         <h2 class="sec-t">Technical Skills</h2>
-        <table class="sk-tbl" id="skills-table">
+        <ul class="sk-list" id="skills-list">
             <!-- Populated dynamically via setVersion() -->
-        </table>
+        </ul>
     </section>
 
     <!-- PROFESSIONAL EXPERIENCE -->
@@ -461,13 +461,13 @@
             role: "SOFTWARE ENGINEER",
             summary: "Software Engineer with 3+ years of production experience building full-stack web applications, REST APIs, and AI-powered SaaS platforms using TypeScript, Next.js, React, Node.js, Nest.js, PostgreSQL, and MongoDB. Shipped an enterprise HR/Payroll/CRM ERP (OMS v2), a microservice-integrated University Portal (SAMS 360), a diaspora community network, and multi-branch POS & e-commerce systems. Focused on clean architecture, RBAC security, offline-first resilience, and reliable CI/CD workflows.",
             skills: [
-                { lb: "Backend", vl: "Node.js, Nest.js, Express.js, TypeORM, REST APIs, Socket.io, Microservices, SSR" },
-                { lb: "Databases & Cache", vl: "PostgreSQL, MongoDB, MySQL, Redis, Mongoose ODM, IndexedDB (Dexie), Schema Design & Indexing" },
-                { lb: "Frontend", vl: "Next.js, React.js, TypeScript, Tailwind CSS, Redux Toolkit, Zustand, TanStack Query, Shadcn UI" },
-                { lb: "AI & Real-Time", vl: "Google Gemini AI, OpenAI API, WebRTC Streaming, Speech-to-Text, Third-Party API Integrations" },
-                { lb: "Auth & Security", vl: "JWT, Refresh Token Rotation, OAuth 2.0, RBAC, Rate Limiting, OWASP Security" },
                 { lb: "Languages", vl: "TypeScript, JavaScript, SQL, Python, C++, HTML5, CSS3" },
-                { lb: "Cloud & DevOps", vl: "Docker, Nginx, GitHub Actions, CI/CD, Vercel, PM2, Prometheus, Grafana, Git, Linux" },
+                { lb: "Frontend", vl: "React.js, Next.js, Tailwind CSS, Shadcn UI, Redux Toolkit, Zustand, TanStack Query" },
+                { lb: "Backend", vl: "Node.js, Nest.js, Express.js, TypeORM, REST APIs, Socket.io, Microservices, SSR" },
+                { lb: "Databases", vl: "PostgreSQL, MongoDB, MySQL, Redis, Mongoose ODM, IndexedDB, Indexing" },
+                { lb: "Auth & Security", vl: "JWT, OAuth 2.0, Refresh Token Rotation, RBAC, Rate Limiting, OWASP" },
+                { lb: "AI & APIs", vl: "Google Gemini AI, OpenAI API, WebRTC, Speech-to-Text, Third-Party APIs" },
+                { lb: "Cloud & DevOps", vl: "Docker, Nginx, GitHub Actions, CI/CD, Vercel, PM2, Git, Linux, Jira" },
                 { lb: "Testing & QA", vl: "Jest, React Testing Library, Postman, Unit & Integration Testing" }
             ],
             revinr: [
@@ -493,14 +493,14 @@
             role: "SOFTWARE ENGINEER",
             summary: "Software Engineer with 3+ years of production experience building responsive, data-rich web applications with React, Next.js, TypeScript, and Tailwind CSS. Shipped an enterprise HR/Payroll/CRM ERP (OMS v2), a University Portal (SAMS 360), a diaspora community network, and e-commerce storefronts. Skilled in Zustand, Redux Toolkit, TanStack Query & Table, offline-first sync, and real-time WebRTC/Socket.io interfaces.",
             skills: [
-                { lb: "Frontend", vl: "React.js, Next.js, TypeScript, Vite, Tailwind CSS, Shadcn UI, Zustand, Redux Toolkit, TanStack Query & Table" },
-                { lb: "Languages", vl: "TypeScript, JavaScript, HTML5, CSS3, SQL, Python, C++" },
-                { lb: "UI & Features", vl: "Responsive Design, Offline-First Sync (IndexedDB/Dexie), Drag & Drop (dnd-kit), i18next, PDF Export, Figma" },
-                { lb: "State & Forms", vl: "Zustand, Redux Toolkit, Context API, React Hook Form, Zod Validation, Modular Design Systems" },
-                { lb: "AI & Real-Time", vl: "Google Gemini AI, WebRTC Video/Audio, Socket.io, REST API Integrations" },
-                { lb: "Backend & Data", vl: "Node.js, Nest.js, Express.js, PostgreSQL, MongoDB, TypeORM, Mongoose ODM" },
-                { lb: "Auth & Security", vl: "JWT, OAuth 2.0, RBAC, OWASP Security" },
-                { lb: "Testing & DevOps", vl: "Jest, React Testing Library, Git, Docker, GitHub Actions, Vercel, Postman, Jira" }
+                { lb: "Languages", vl: "TypeScript, JavaScript, SQL, Python, C++, HTML5, CSS3" },
+                { lb: "Frontend", vl: "React.js, Next.js, Vite, Tailwind CSS, Shadcn UI, Redux Toolkit, Zustand, TanStack Query" },
+                { lb: "Backend", vl: "Node.js, Nest.js, Express.js, TypeORM, REST APIs, Socket.io, SSR" },
+                { lb: "Databases", vl: "PostgreSQL, MongoDB, MySQL, Redis, Mongoose ODM, IndexedDB, Indexing" },
+                { lb: "Auth & Security", vl: "JWT, OAuth 2.0, Refresh Token Rotation, RBAC, OWASP" },
+                { lb: "AI & APIs", vl: "Google Gemini AI, OpenAI API, WebRTC, Speech-to-Text, Third-Party APIs" },
+                { lb: "Cloud & DevOps", vl: "Docker, GitHub Actions, CI/CD, Vercel, Git, Linux, Figma, Jira" },
+                { lb: "Testing & QA", vl: "Jest, React Testing Library, Postman, Unit & Integration Testing" }
             ],
             revinr: [
                 "Built the core user experience for Bridge to Bangladesh (B2B), a global diaspora community platform, featuring dynamic member directories, community circles, interactive profiles, and live notification feeds.",
@@ -526,13 +526,13 @@
             summary: "Software Engineer with 3+ years of production experience building scalable full-stack web applications using TypeScript, Next.js, React, Node.js, and Nest.js across three technology companies. Shipped an enterprise HR/Payroll/CRM ERP (OMS v2), a University Portal (SAMS 360), AI-driven SaaS products, and multi-branch POS/e-commerce platforms. Focused on clean architecture, RBAC security, database optimization, and CI/CD automation.",
             skills: [
                 { lb: "Languages", vl: "TypeScript, JavaScript, SQL, Python, C++, HTML5, CSS3" },
-                { lb: "Frontend", vl: "Next.js, React.js, Vite, Tailwind CSS, Shadcn UI, Redux Toolkit, Zustand, TanStack Query & Table" },
+                { lb: "Frontend", vl: "React.js, Next.js, Tailwind CSS, Shadcn UI, Redux Toolkit, Zustand, TanStack Query" },
                 { lb: "Backend", vl: "Node.js, Nest.js, Express.js, TypeORM, Django REST, REST APIs, Socket.io, SSR" },
-                { lb: "Databases & Cache", vl: "PostgreSQL, MongoDB, MySQL, Redis, Mongoose ODM, IndexedDB (Dexie), Schema Indexing" },
-                { lb: "Auth & Security", vl: "JWT, OAuth 2.0, Google Auth, RBAC, OWASP Security" },
-                { lb: "AI & Real-Time", vl: "Google Gemini AI, OpenAI API, WebRTC, Speech-to-Text, Third-Party API Integrations" },
-                { lb: "Testing & QA", vl: "Jest, React Testing Library, Postman, Unit & Integration Testing" },
-                { lb: "Cloud & DevOps", vl: "Docker, Nginx, Git, GitHub Actions, CI/CD, Vercel, PM2, Prometheus, Grafana, Jira" }
+                { lb: "Databases", vl: "PostgreSQL, MongoDB, MySQL, Redis, Mongoose ODM, IndexedDB, Indexing" },
+                { lb: "Auth & Security", vl: "JWT, OAuth 2.0, Refresh Token Rotation, RBAC, Rate Limiting, OWASP" },
+                { lb: "AI & APIs", vl: "Google Gemini AI, OpenAI API, WebRTC, Speech-to-Text, Third-Party APIs" },
+                { lb: "Cloud & DevOps", vl: "Docker, Nginx, GitHub Actions, CI/CD, Vercel, PM2, Git, Linux, Jira" },
+                { lb: "Testing & QA", vl: "Jest, React Testing Library, Postman, Unit & Integration Testing" }
             ],
             revinr: [
                 "Built core features for Bridge to Bangladesh (B2B), a global diaspora community platform connecting overseas members with local initiatives, including member directories, profile management, interest circles, and real-time notifications.",
@@ -567,13 +567,13 @@
         document.getElementById('hdr-role').textContent = variant.role;
         document.getElementById('sum-text').textContent = variant.summary;
 
-        // Update Skills Table
-        const skillsTable = document.getElementById('skills-table');
-        skillsTable.innerHTML = variant.skills.map(s => `
-            <tr>
-                <td class="lb">${s.lb}</td>
-                <td class="vl">${s.vl}</td>
-            </tr>
+        // Update Skills List (ATS-friendly semantic list with explicit colon)
+        const skillsList = document.getElementById('skills-list');
+        skillsList.innerHTML = variant.skills.map(s => `
+            <li class="sk-row">
+                <span class="lb">${s.lb}:</span>
+                <span class="vl">${s.vl}</span>
+            </li>
         `).join('');
 
         // Update Experience Bullets
