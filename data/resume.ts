@@ -76,7 +76,7 @@ export const RESUME_DATA = {
     availability: "Available for high-impact opportunities",
     tagline: "I build web products that feel weightless: AI-driven SaaS, enterprise POS/ERP systems and community platforms.",
     summary:
-      "Software Engineer with 3+ years of professional experience building production-grade web applications using the MERN stack, Next.js, TypeScript, and Nest.js across 3 technology companies. Skilled in developing AI-driven SaaS products, enterprise POS/ERP systems, and large-scale community platforms. Focused on writing clean, maintainable code, architecting secure REST APIs, responsive design, and cross-browser compatibility. Proven ability in database optimization, RBAC security, and CI/CD workflows within Agile/Scrum teams.",
+      "Software Engineer with 3+ years of professional experience building production-grade web applications using the MERN stack, Next.js, TypeScript, and Nest.js across 3 technology companies. Skilled in building AI-driven SaaS products, enterprise POS/ERP systems, and large-scale community platforms. Focused on writing clean, maintainable code, architecting secure REST APIs, responsive design, and cross-browser compatibility. Proven ability in database optimization, RBAC security, and CI/CD workflows within Agile/Scrum teams.",
     social: {
       github: "https://github.com/md-asif-iqbal",
       linkedin: "https://linkedin.com/in/md-asif-iqbal-652473185/",
@@ -260,7 +260,7 @@ export const RESUME_DATA = {
         "Contributed heavily to Bridge to Bangladesh (B2B) along with core modules for OMS v2 (Enterprise ERP) and Samspay / SAMS 360 (University Portal).",
       highlights: [
         {
-          text: "Developed core features for Bridge to Bangladesh (B2B), a global diaspora community platform connecting overseas members with local initiatives, including member directories, interest circles, and real-time notifications.",
+          text: "Built core features for Bridge to Bangladesh (B2B), a global diaspora community platform connecting overseas members with local initiatives, including member directories, interest circles, and real-time notifications.",
           icon: "Layers",
         },
         {
@@ -287,7 +287,7 @@ export const RESUME_DATA = {
         "Contract software engineer building an AI-powered candidate-screening platform and a multi-branch retail POS and ERP system.",
       highlights: [
         {
-          text: "Developed an AI-powered candidate-screening platform on contract that automates resume evaluation, weighted job matching, and structured hiring workflows.",
+          text: "Designed an AI-powered candidate-screening platform on contract that automates resume evaluation, weighted job matching, and structured hiring workflows.",
           icon: "Cpu",
         },
         {
@@ -307,10 +307,10 @@ export const RESUME_DATA = {
       location: "Dhaka, Bangladesh",
       period: "Feb 2023 – Sep 2025",
       summary:
-        "Developed and delivered three enterprise business web applications and core retail POS workflows from initial planning to launch.",
+        "Built and shipped three enterprise business web applications and core retail POS workflows from initial planning to launch.",
       highlights: [
         {
-          text: "Developed and delivered three enterprise business web applications from initial planning through production launch, focusing on scalability and reliability.",
+          text: "Built and shipped three enterprise business web applications from initial planning through production launch, focusing on scalability and reliability.",
           icon: "Terminal",
         },
         {
@@ -345,7 +345,7 @@ export const RESUME_DATA = {
         "Engineered scalable frontend architecture connecting global diaspora members with local initiatives.",
         "Implemented secure authentication flows, dynamic member directories, and interactive community circles.",
         "Built real-time notification drops and interactive dashboards for community organizers.",
-        "Optimized media delivery, Web Vital metrics, and cross-browser accessibility.",
+        "Optimized media loading, Web Vital metrics, and cross-browser accessibility.",
         "Added RBAC permission controls for community moderators, organizers, and verified members.",
         "Integrated multi-criteria member search and profile filtering across low-bandwidth mobile devices.",
       ],
