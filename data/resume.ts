@@ -257,22 +257,22 @@ export const RESUME_DATA = {
       period: "May 2026 – Present",
       current: true,
       summary:
-        "Software engineering across OMS v2 (Enterprise HR, Payroll & CRM ERP), Samspay / SAMS 360 (University Portal), and Bridge to Bangladesh.",
+        "Contributed heavily to Bridge to Bangladesh (B2B) along with core modules for OMS v2 (Enterprise ERP) and Samspay / SAMS 360 (University Portal).",
       highlights: [
         {
-          text: "Developed subscription billing and company lifecycle modules for OMS v2, covering multi-tier plans, trial tracking, and purchase history APIs.",
+          text: "Developed core features for Bridge to Bangladesh (B2B), a global diaspora community platform connecting overseas members with local initiatives, including member directories, interest circles, and real-time notifications.",
           icon: "Layers",
         },
         {
-          text: "Built HR attendance, monthly summary aggregation, reconciliation endpoints, and leave/holiday calendar feeds in OMS v2 using Nest.js, TypeORM, and PostgreSQL.",
-          icon: "Activity",
-        },
-        {
-          text: "Refactored accounting, invoicing, and employee profile/document workflows with DTO payload validation, RBAC permissions, and reusable table filtering.",
+          text: "Implemented secure account onboarding, verification workflows, RBAC permissions, and responsive layouts across Bridge to Bangladesh for smooth desktop and mobile engagement.",
           icon: "ShieldCheck",
         },
         {
-          text: "Implemented 2FA, audit log filtering, and bulk Excel agent onboarding for Samspay / SAMS 360, alongside directory search and notifications for Bridge to Bangladesh.",
+          text: "Built subscription billing, company lifecycle tracking, HR attendance, and leave calendar modules for OMS v2, an enterprise HR, payroll, CRM, and accounting ERP.",
+          icon: "Activity",
+        },
+        {
+          text: "Refactored accounting, invoicing, and employee document workflows in OMS v2, while adding two-factor authentication, audit log filtering, and bulk agent onboarding for Samspay / SAMS 360.",
           icon: "Cpu",
         },
       ],
@@ -284,18 +284,18 @@ export const RESUME_DATA = {
       location: "Dhaka, Bangladesh",
       period: "Nov 2025 – Apr 2026",
       summary:
-        "Contract software engineering for an AI candidate-screening SaaS and multi-branch POS/ERP platform.",
+        "Contract software engineer building an AI-powered candidate-screening platform and a multi-branch retail POS and ERP system.",
       highlights: [
         {
-          text: "Developed an AI candidate-screening SaaS on contract, designing backend REST APIs and MongoDB schemas for resume parsing and weighted job matching.",
+          text: "Developed an AI-powered candidate-screening platform on contract that automates resume evaluation, weighted job matching, and structured hiring workflows.",
           icon: "Cpu",
         },
         {
-          text: "Integrated Google Gemini AI for automated question generation and candidate scoring, alongside WebRTC video proctoring with violation logging.",
+          text: "Implemented live interview assessment flows featuring real-time video monitoring, session integrity checks, and structured evaluation reports.",
           icon: "Database",
         },
         {
-          text: "Built multi-branch POS and ERP modules handling live billing, inventory tracking, payroll, RBAC access controls, and automated CI/CD deployments.",
+          text: "Built multi-branch POS and ERP modules covering live billing, inventory tracking, employee payroll, RBAC permissions, and financial reporting.",
           icon: "Lock",
         },
       ],
@@ -307,18 +307,18 @@ export const RESUME_DATA = {
       location: "Dhaka, Bangladesh",
       period: "Feb 2023 – Sep 2025",
       summary:
-        "Developed and shipped three enterprise web applications from initial design to production release.",
+        "Developed and delivered three enterprise business web applications and core retail POS workflows from initial planning to launch.",
       highlights: [
         {
-          text: "Developed and shipped three enterprise web applications from initial design to production release, focusing on scalability and data security.",
+          text: "Developed and delivered three enterprise business web applications from initial planning through production launch, focusing on scalability and reliability.",
           icon: "Terminal",
         },
         {
-          text: "Built transaction processing, stock reconciliation, and third-party payment gateway modules for a real-time multi-branch POS platform.",
+          text: "Built transaction handling, stock reconciliation, and payment processing workflows for a multi-branch retail POS platform supporting daily store operations.",
           icon: "TrendingUp",
         },
         {
-          text: "Improved MongoDB query speed and page responsiveness via compound indexing, Redis caching, and code-splitting while mentoring two junior developers.",
+          text: "Improved application responsiveness and standardized reusable interface patterns while mentoring two junior developers through structured code reviews.",
           icon: "Code2",
         },
       ],
