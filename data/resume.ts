@@ -257,22 +257,22 @@ export const RESUME_DATA = {
       period: "May 2026 – Present",
       current: true,
       summary:
-        "Full-stack software engineering across OMS v2 ERP, Samspay / SAMS 360 University Portal, and Bridge to Bangladesh.",
+        "Software engineering across OMS v2 (Enterprise HR, Payroll & CRM ERP), Samspay / SAMS 360 (University Portal), and Bridge to Bangladesh.",
       highlights: [
         {
-          text: "Engineered full-stack SaaS subscription and billing workflows in OMS v2 ERP, including multi-tier plan management, subscriber tracking, and purchase history APIs.",
+          text: "Developed subscription billing and company lifecycle modules for OMS v2, covering multi-tier plans, trial tracking, and purchase history APIs.",
           icon: "Layers",
         },
         {
-          text: "Built core HR, payroll, and attendance modules in OMS v2, implementing monthly summary aggregation, reconciliation endpoints, and leave/holiday calendar feeds.",
+          text: "Built HR attendance, monthly summary aggregation, reconciliation endpoints, and leave/holiday calendar feeds in OMS v2 using Nest.js, TypeORM, and PostgreSQL.",
           icon: "Activity",
         },
         {
-          text: "Refactored accounting, invoicing, and profile/document systems with strict DTO payload validation, RBAC security, and reusable data filtering.",
+          text: "Refactored accounting, invoicing, and employee profile/document workflows with DTO payload validation, RBAC permissions, and reusable table filtering.",
           icon: "ShieldCheck",
         },
         {
-          text: "Developed security and onboarding modules for Samspay / SAMS 360 (2FA, audit log filtering, bulk Excel agent upload) alongside Bridge to Bangladesh.",
+          text: "Implemented 2FA, audit log filtering, and bulk Excel agent onboarding for Samspay / SAMS 360, alongside directory search and notifications for Bridge to Bangladesh.",
           icon: "Cpu",
         },
       ],
@@ -284,18 +284,18 @@ export const RESUME_DATA = {
       location: "Dhaka, Bangladesh",
       period: "Nov 2025 – Apr 2026",
       summary:
-        "Full-stack software engineering on contract for AI recruitment SaaS and multi-tenant enterprise POS/ERP platforms.",
+        "Contract software engineering for an AI candidate-screening SaaS and multi-branch POS/ERP platform.",
       highlights: [
         {
-          text: "Engineered full-stack SaaS applications on contract, designing backend REST APIs, database schemas, and integrated frontend dashboards.",
+          text: "Developed an AI candidate-screening SaaS on contract, designing backend REST APIs and MongoDB schemas for resume parsing and weighted job matching.",
           icon: "Cpu",
         },
         {
-          text: "Built automated AI candidate-evaluation workflows integrating third-party LLM services, real-time video proctoring, and structured scoring.",
+          text: "Integrated Google Gemini AI for automated question generation and candidate scoring, alongside WebRTC video proctoring with violation logging.",
           icon: "Database",
         },
         {
-          text: "Developed multi-branch POS and ERP modules covering billing, inventory control, payroll processing, RBAC security, and automated CI/CD.",
+          text: "Built multi-branch POS and ERP modules handling live billing, inventory tracking, payroll, RBAC access controls, and automated CI/CD deployments.",
           icon: "Lock",
         },
       ],
@@ -307,18 +307,18 @@ export const RESUME_DATA = {
       location: "Dhaka, Bangladesh",
       period: "Feb 2023 – Sep 2025",
       summary:
-        "Full-stack software engineering across three enterprise web applications built from initial architecture through production release.",
+        "Developed and shipped three enterprise web applications from initial design to production release.",
       highlights: [
         {
-          text: "Engineered and deployed three full-stack enterprise web applications from initial architecture through production release, focusing on scalability and security.",
+          text: "Developed and shipped three enterprise web applications from initial design to production release, focusing on scalability and data security.",
           icon: "Terminal",
         },
         {
-          text: "Built core transaction, stock reconciliation, and third-party payment gateway modules for a real-time multi-branch POS platform.",
+          text: "Built transaction processing, stock reconciliation, and third-party payment gateway modules for a real-time multi-branch POS platform.",
           icon: "TrendingUp",
         },
         {
-          text: "Improved database query efficiency and application responsiveness via indexing, caching, and code-splitting while mentoring two junior developers.",
+          text: "Improved MongoDB query speed and page responsiveness via compound indexing, Redis caching, and code-splitting while mentoring two junior developers.",
           icon: "Code2",
         },
       ],
